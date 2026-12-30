@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "id": "cd_game_organizer",
+  "category": "scripts",
+  "type": "script",
+  "handler": "cd_game_organizer",
+  "name": "cd_game_organizer",
+  "author": "Anime0t4ku",
+  "date_added": "2026-06-23T00:00:00Z",
+  "description": "cd_game_organizer organizes CD-based games into their own folders, helping keep virtual memory cards separated per game.",
+  "visibility": "public",
+  "sort_order": 60,
+  "project_url": "https://github.com/Anime0t4ku/0t4ku-mister-scripts",
+  "thumbnail": "assets/thumbnails/scripts/cd_game_organizer.png",
+  "resolved_thumbnail": "assets/thumbnails/scripts/cd_game_organizer.png",
+  "gallery": [],
+  "backend": {
+    "kind": "script",
+    "execution": "declarative",
+    "legacy_handler": "cd_game_organizer",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall"
+    ],
+    "ini": [],
+    "compatibility": {
+      "adapter_id": "cd_game_organizer",
+      "source_refs": {
+        "install_online": "core.scripts_actions:install_cd_game_organizer",
+        "install_sd": "core.scripts_actions:install_cd_game_organizer_local",
+        "uninstall_online": "core.scripts_actions:uninstall_cd_game_organizer",
+        "uninstall_sd": "core.scripts_actions:uninstall_cd_game_organizer_local"
+      },
+      "notes": "Reuse current scoped operation and status semantics until equivalence is tested.",
+      "execution_scope": "fallback_until_parity_verified"
+    },
+    "files": [
+      {
+        "source": {
+          "kind": "url",
+          "url": "https://raw.githubusercontent.com/Anime0t4ku/0t4ku-mister-scripts/main/Scripts/cd_game_organizer.sh"
+        },
+        "path": "/media/fat/Scripts/cd_game_organizer.sh",
+        "executable": true
+      }
+    ],
+    "detection": {
+      "method": "file_exists",
+      "paths": [
+        "/media/fat/Scripts/cd_game_organizer.sh"
+      ],
+      "match": "all"
+    },
+    "update": {
+      "method": "script_version",
+      "enabled": true,
+      "source_url": "https://raw.githubusercontent.com/Anime0t4ku/0t4ku-mister-scripts/main/Scripts/cd_game_organizer.sh",
+      "version_path": "/media/fat/Scripts/cd_game_organizer.sh",
+      "missing_version": "update_available"
+    },
+    "uninstall": {
+      "method": "tracked_files"
+    },
+    "requires": [
+      "install-center.v2",
+      "script.v1"
+    ]
+  }
+}

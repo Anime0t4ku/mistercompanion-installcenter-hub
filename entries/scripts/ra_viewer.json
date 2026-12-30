@@ -1,0 +1,76 @@
+{
+  "schema_version": 2,
+  "id": "ra_viewer",
+  "category": "scripts",
+  "type": "script",
+  "handler": "ra_viewer",
+  "name": "ra_viewer",
+  "author": "Anime0t4ku",
+  "date_added": "2026-06-23T00:00:00Z",
+  "description": "RA Viewer shows your RetroAchievements progress directly on the MiSTer, including achievement information for your configured RetroAchievements account.",
+  "visibility": "public",
+  "sort_order": 110,
+  "project_url": "https://github.com/Anime0t4ku/0t4ku-mister-scripts",
+  "thumbnail": "assets/thumbnails/scripts/ra_viewer.png",
+  "resolved_thumbnail": "assets/thumbnails/scripts/ra_viewer.png",
+  "gallery": [],
+  "backend": {
+    "kind": "script",
+    "execution": "builtin",
+    "legacy_handler": "ra_viewer",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall",
+      "edit_ra_viewer_config"
+    ],
+    "ini": [],
+    "compatibility": {
+      "adapter_id": "ra_viewer",
+      "source_refs": {
+        "install_online": "core.scripts_actions:install_ra_viewer",
+        "install_sd": "core.scripts_actions:install_ra_viewer_local",
+        "uninstall_online": "core.scripts_actions:uninstall_ra_viewer",
+        "uninstall_sd": "core.scripts_actions:uninstall_ra_viewer_local"
+      },
+      "notes": "Preserve extracted Python helper, dependencies, default config, edit dialog and uninstall. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time.",
+      "execution_scope": "all_operations"
+    },
+    "files": [
+      {
+        "source": {
+          "kind": "url",
+          "url": "https://raw.githubusercontent.com/Anime0t4ku/0t4ku-mister-scripts/main/Scripts/ra_viewer.sh"
+        },
+        "path": "/media/fat/Scripts/ra_viewer.sh",
+        "executable": true
+      }
+    ],
+    "detection": {
+      "method": "file_exists",
+      "paths": [
+        "/media/fat/Scripts/ra_viewer.sh"
+      ],
+      "match": "all"
+    },
+    "update": {
+      "method": "script_version",
+      "enabled": true,
+      "source_url": "https://raw.githubusercontent.com/Anime0t4ku/0t4ku-mister-scripts/main/Scripts/ra_viewer.sh",
+      "version_path": "/media/fat/Scripts/ra_viewer.sh",
+      "missing_version": "update_available"
+    },
+    "uninstall": {
+      "method": "tracked_files"
+    },
+    "requires": [
+      "install-center.v2",
+      "script.v1",
+      "builtin.ra_viewer"
+    ]
+  }
+}

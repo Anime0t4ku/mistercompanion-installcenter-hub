@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "handlers": [
+    "3s_arm",
+    "auto_time",
+    "cd_game_organizer",
+    "cifs_mount",
+    "collection_launcher",
+    "dav_browser",
+    "disc_tools",
+    "dreamster",
+    "dvd_player",
+    "ftp_save_sync",
+    "megavgmdrive",
+    "migrate_sd",
+    "mister_duke3d",
+    "mister_dvd",
+    "mister_emby",
+    "mister_hifi",
+    "mister_monitor",
+    "mister_quake",
+    "misterfin",
+    "misterzine_frontend",
+    "mms2_gb_core",
+    "paprium_megadrive",
+    "physical_disc_cores",
+    "ra_viewer",
+    "retroachievement_cores",
+    "rom_install",
+    "solarus",
+    "sonic_mania_mister",
+    "static_wallpaper",
+    "syncthing",
+    "update_all",
+    "user_profiles",
+    "wallpaper_pack",
+    "zaparoo",
+    "zaparoo_frontend"
+  ],
+  "aliases": {
+    "3sx_mister": "3s_arm"
+  }
+}

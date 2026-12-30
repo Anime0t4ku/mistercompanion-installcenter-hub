@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "catalog_version": "2026.12.30",
+  "entries": 38,
+  "category_counts": {
+    "cores": 5,
+    "extras": 11,
+    "roms": 1,
+    "scripts": 17,
+    "wallpaper_packs": 4
+  },
+  "files": {
+    "catalog_full.json": {
+      "sha256": "c06499adbbf5382c922606da39044d8cc57a4654e7931e34c796c73134aefbf3",
+      "size": 115723
+    },
+    "catalog_min.json": {
+      "sha256": "3e416ae1e9d83e603918b85d1bf90412057f0b361dd84ee2e3f4a3198ac7a458",
+      "size": 83077
+    }
+  }
+}

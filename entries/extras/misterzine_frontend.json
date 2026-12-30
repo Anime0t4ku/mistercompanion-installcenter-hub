@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "id": "misterzine_frontend",
+  "category": "extras",
+  "type": "extra",
+  "handler": "misterzine_frontend",
+  "name": "MiSTerZine Frontend",
+  "author": "Matija Erceg",
+  "date_added": "2026-09-15T00:00:00Z",
+  "description": "Browse MiSTer cores and arcade releases directly on your MiSTer, with release tracking, screenshots, installed/update status, and game launching.",
+  "visibility": "public",
+  "sort_order": 190,
+  "project_url": "https://github.com/matijaerceg/misterzine-on-device",
+  "thumbnail": "assets/thumbnails/extras/misterzine_frontend.png",
+  "resolved_thumbnail": "assets/thumbnails/extras/misterzine_frontend.png",
+  "gallery": [
+    "assets/gallery/extras/misterzine_frontend_01.png",
+    "assets/gallery/extras/misterzine_frontend_02.png",
+    "assets/gallery/extras/misterzine_frontend_03.png"
+  ],
+  "backend": {
+    "kind": "downloader",
+    "execution": "builtin",
+    "legacy_handler": "misterzine_frontend",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall"
+    ],
+    "ini": [],
+    "compatibility": {
+      "adapter_id": "misterzine_frontend",
+      "source_refs": {
+        "status_online": "core.extras_misterzine_frontend:get_misterzine_frontend_status",
+        "status_sd": "core.extras_misterzine_frontend:get_misterzine_frontend_status_local",
+        "install_online": "core.extras_misterzine_frontend:install_or_update_misterzine_frontend",
+        "install_sd": "core.extras_misterzine_frontend:install_or_update_misterzine_frontend_local",
+        "uninstall_online": "core.extras_misterzine_frontend:uninstall_misterzine_frontend",
+        "uninstall_sd": "core.extras_misterzine_frontend:uninstall_misterzine_frontend_local"
+      },
+      "notes": "Preserve explicit empty filter, menu MGL/startup handling and existing setup/cleanup helpers; do not introduce a new UI action. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time.",
+      "execution_scope": "all_operations"
+    },
+    "database": {
+      "id": "misterzine",
+      "url": "https://github.com/matijaerceg/misterzine-on-device/releases/latest/download/misterzine.json.zip",
+      "presence_url": "https://github.com/matijaerceg/misterzine-on-device/releases/latest/download/misterzine.json.zip",
+      "registration": "existing_or_main",
+      "filter": "",
+      "scope": "named_only",
+      "batch": false
+    },
+    "detection": {
+      "method": "database_markers",
+      "marker_selection": "legacy_top3_any",
+      "require_registration": true,
+      "manual_install": "migrate_update"
+    },
+    "update": {
+      "method": "named_database",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "named_database",
+      "legacy_filter": "!all",
+      "missing_drive_retry": true
+    },
+    "requires": [
+      "install-center.v2",
+      "downloader.v1",
+      "builtin.misterzine_frontend"
+    ]
+  }
+}

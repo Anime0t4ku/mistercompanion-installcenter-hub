@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "id": "example_archive",
+  "category": "extras",
+  "type": "extra",
+  "handler": "declarative",
+  "name": "Example archive",
+  "author": "Project author",
+  "date_added": "2026-12-30T00:00:00Z",
+  "description": "Draft example; replace URLs, names and paths before publishing.",
+  "visibility": "template",
+  "sort_order": 999,
+  "backend": {
+    "kind": "archive",
+    "execution": "declarative",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "requires": [
+      "install-center.v2",
+      "archive.v1"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall"
+    ],
+    "ini": [],
+    "archive": {
+      "source": {
+        "kind": "url",
+        "url": "https://example.invalid/example.zip"
+      },
+      "format": "zip",
+      "members": [
+        {
+          "member": "example/run.sh",
+          "path": "/media/fat/Scripts/example.sh",
+          "executable": true
+        }
+      ]
+    },
+    "detection": {
+      "method": "file_exists",
+      "paths": [
+        "/media/fat/Scripts/example.sh"
+      ],
+      "match": "all"
+    },
+    "update": {
+      "method": "manifest_version",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "tracked_files"
+    }
+  },
+  "version": "1.0.0"
+}

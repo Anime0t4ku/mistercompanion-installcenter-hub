@@ -1,0 +1,196 @@
+{
+  "schema_version": 2,
+  "builtin_adapters": [
+    "3s_arm",
+    "cifs_mount",
+    "dav_browser",
+    "dreamster",
+    "dvd_player",
+    "ftp_save_sync",
+    "megavgmdrive",
+    "mister_duke3d",
+    "mister_dvd",
+    "mister_emby",
+    "mister_quake",
+    "misterzine_frontend",
+    "mms2_gb_core",
+    "paprium_megadrive",
+    "physical_disc_cores",
+    "ra_viewer",
+    "retroachievement_cores",
+    "sonic_mania_mister",
+    "static_wallpaper",
+    "syncthing",
+    "update_all",
+    "zaparoo",
+    "zaparoo_frontend"
+  ],
+  "legacy_adapters": [
+    "3s_arm",
+    "auto_time",
+    "cd_game_organizer",
+    "cifs_mount",
+    "collection_launcher",
+    "dav_browser",
+    "disc_tools",
+    "dreamster",
+    "dvd_player",
+    "ftp_save_sync",
+    "megavgmdrive",
+    "migrate_sd",
+    "mister_duke3d",
+    "mister_dvd",
+    "mister_emby",
+    "mister_hifi",
+    "mister_monitor",
+    "mister_quake",
+    "misterfin",
+    "misterzine_frontend",
+    "mms2_gb_core",
+    "paprium_megadrive",
+    "physical_disc_cores",
+    "ra_viewer",
+    "retroachievement_cores",
+    "rom_install",
+    "solarus",
+    "sonic_mania_mister",
+    "static_wallpaper",
+    "syncthing",
+    "update_all",
+    "user_profiles",
+    "wallpaper_pack",
+    "zaparoo",
+    "zaparoo_frontend"
+  ],
+  "actions": {
+    "install_update": [
+      "*"
+    ],
+    "uninstall": [
+      "*"
+    ],
+    "check_updates": [
+      "*"
+    ],
+    "choose_install_folder": [
+      "*"
+    ],
+    "open_wallpaper_folder": [
+      "*"
+    ],
+    "install_wallpaper_169": [
+      "*"
+    ],
+    "install_wallpaper_43": [
+      "*"
+    ],
+    "open_collection_launcher_manager": [
+      "collection_launcher"
+    ],
+    "configure_update_all": [
+      "update_all"
+    ],
+    "run_update_all": [
+      "update_all"
+    ],
+    "open_mister_hifi_smb_manager": [
+      "mister_hifi"
+    ],
+    "open_mister_hifi_radio_manager": [
+      "mister_hifi"
+    ],
+    "migrate_cifs_configuration": [
+      "cifs_mount"
+    ],
+    "configure_cifs": [
+      "cifs_mount"
+    ],
+    "run_cifs_mount": [
+      "cifs_mount"
+    ],
+    "run_cifs_umount": [
+      "cifs_mount"
+    ],
+    "remove_cifs_config": [
+      "cifs_mount"
+    ],
+    "edit_ra_viewer_config": [
+      "ra_viewer"
+    ],
+    "enable_zaparoo_service": [
+      "zaparoo"
+    ],
+    "open_zaparoo_web_interface": [
+      "zaparoo"
+    ],
+    "configure_dav_browser": [
+      "dav_browser"
+    ],
+    "remove_dav_browser_config": [
+      "dav_browser"
+    ],
+    "configure_ftp_save_sync": [
+      "ftp_save_sync"
+    ],
+    "enable_ftp_save_sync_service": [
+      "ftp_save_sync"
+    ],
+    "disable_ftp_save_sync_service": [
+      "ftp_save_sync"
+    ],
+    "remove_ftp_save_sync_config": [
+      "ftp_save_sync"
+    ],
+    "toggle_syncthing_start_on_boot": [
+      "syncthing"
+    ],
+    "open_syncthing_web_config": [
+      "syncthing"
+    ],
+    "upload_mister_quake_paks": [
+      "mister_quake"
+    ],
+    "upload_mister_duke3d_grp": [
+      "mister_duke3d"
+    ],
+    "upload_dvd_player_libdvdcss": [
+      "dvd_player"
+    ],
+    "configure_mister_emby": [
+      "mister_emby"
+    ],
+    "upload_sonic_mania_data_rsdk": [
+      "sonic_mania_mister"
+    ],
+    "upload_dreamster_bios": [
+      "dreamster"
+    ],
+    "enable_zaparoo_frontend": [
+      "zaparoo_frontend"
+    ],
+    "disable_zaparoo_frontend": [
+      "zaparoo_frontend"
+    ],
+    "upload_sf33rd_afs": [
+      "3s_arm"
+    ],
+    "edit_ra_cores_config": [
+      "retroachievement_cores"
+    ],
+    "open_paprium_game_folder": [
+      "paprium_megadrive"
+    ],
+    "open_megavgmdrive_game_folder": [
+      "megavgmdrive"
+    ],
+    "toggle_physical_disc_auto_detection": [
+      "physical_disc_cores"
+    ],
+    "manage_physical_disc_overrides": [
+      "physical_disc_cores"
+    ]
+  },
+  "entry_aliases": {
+    "3sx_mister": "3s_arm"
+  }
+}

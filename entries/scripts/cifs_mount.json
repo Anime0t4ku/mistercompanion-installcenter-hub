@@ -1,0 +1,86 @@
+{
+  "schema_version": 2,
+  "id": "cifs_mount",
+  "category": "scripts",
+  "type": "script",
+  "handler": "cifs_mount",
+  "name": "cifs_mount",
+  "author": "MiSTer community",
+  "date_added": "2026-06-23T00:00:00Z",
+  "description": "cifs_mount connects your MiSTer to a shared network folder, such as a NAS or PC share, so games and files can be accessed over your local network.",
+  "visibility": "public",
+  "sort_order": 40,
+  "project_url": "https://github.com/MiSTer-devel/Scripts_MiSTer",
+  "thumbnail": "assets/thumbnails/scripts/cifs_mount.png",
+  "resolved_thumbnail": "assets/thumbnails/scripts/cifs_mount.png",
+  "gallery": [],
+  "backend": {
+    "kind": "script",
+    "execution": "builtin",
+    "legacy_handler": "cifs_mount",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall",
+      "migrate_cifs_configuration",
+      "configure_cifs",
+      "run_cifs_mount",
+      "run_cifs_umount",
+      "remove_cifs_config"
+    ],
+    "ini": [],
+    "compatibility": {
+      "adapter_id": "cifs_mount",
+      "source_refs": {
+        "install_online": "core.scripts_actions:install_cifs_mount",
+        "install_sd": "core.scripts_actions:install_cifs_mount_local",
+        "uninstall_online": "core.scripts_actions:uninstall_cifs_mount",
+        "uninstall_sd": "core.scripts_actions:uninstall_cifs_mount_local"
+      },
+      "notes": "Preserve dual scripts, config migration, version check, config editing, mount/unmount and remove-config semantics. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time.",
+      "execution_scope": "all_operations"
+    },
+    "files": [
+      {
+        "source": {
+          "kind": "url",
+          "url": "https://raw.githubusercontent.com/MiSTer-devel/Scripts_MiSTer/master/cifs_mount.sh"
+        },
+        "path": "/media/fat/Scripts/cifs_mount.sh",
+        "executable": true
+      },
+      {
+        "source": {
+          "kind": "url",
+          "url": "https://raw.githubusercontent.com/MiSTer-devel/Scripts_MiSTer/master/cifs_umount.sh"
+        },
+        "path": "/media/fat/Scripts/cifs_umount.sh",
+        "executable": true
+      }
+    ],
+    "detection": {
+      "method": "file_exists",
+      "paths": [
+        "/media/fat/Scripts/cifs_mount.sh",
+        "/media/fat/Scripts/cifs_umount.sh"
+      ],
+      "match": "all"
+    },
+    "update": {
+      "method": "builtin",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "tracked_files"
+    },
+    "requires": [
+      "install-center.v2",
+      "script.v1",
+      "builtin.cifs_mount"
+    ]
+  }
+}

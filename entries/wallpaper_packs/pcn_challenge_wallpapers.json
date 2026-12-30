@@ -1,0 +1,63 @@
+{
+  "schema_version": 2,
+  "id": "pcn_challenge_wallpapers",
+  "category": "wallpaper_packs",
+  "type": "wallpaper_pack",
+  "handler": "wallpaper_pack",
+  "name": "PCN Challenge Wallpapers",
+  "author": "Anime0t4ku",
+  "date_added": "2026-06-23T00:00:00Z",
+  "description": "Wallpapers created during PCN livestreams based on audience requests. These are made under time limits and sometimes with extra challenge conditions, giving each wallpaper its own unique style and context.",
+  "visibility": "public",
+  "sort_order": 20,
+  "project_url": "https://github.com/Anime0t4ku/MiSTerWallpapers",
+  "thumbnail": "assets/thumbnails/wallpaper_packs/pcn_challenge_wallpapers.png",
+  "resolved_thumbnail": "assets/thumbnails/wallpaper_packs/pcn_challenge_wallpapers.png",
+  "gallery": [],
+  "backend": {
+    "kind": "wallpaper_pack",
+    "execution": "declarative",
+    "legacy_handler": "wallpaper_pack",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "actions": [
+      "install_update",
+      "uninstall",
+      "open_wallpaper_folder"
+    ],
+    "ini": [],
+    "compatibility": {
+      "adapter_id": "wallpaper_pack",
+      "source_refs": {
+        "status": "core.install_center:check_wallpaper_status",
+        "install": "core.install_center:install_wallpaper_pack",
+        "uninstall": "core.install_center:uninstall_wallpaper_pack"
+      },
+      "notes": "Reuse current scoped operation and status semantics until equivalence is tested.",
+      "execution_scope": "fallback_until_parity_verified"
+    },
+    "wallpaper": {
+      "database_url": "https://raw.githubusercontent.com/Anime0t4ku/MiSTerWallpapers/db/db/pcnchallenge.json.zip",
+      "raw_base": "https://raw.githubusercontent.com/Anime0t4ku/MiSTerWallpapers/main/",
+      "target": "/media/fat/wallpapers",
+      "variants": [],
+      "variant_43_tokens": []
+    },
+    "detection": {
+      "method": "wallpaper_inventory"
+    },
+    "update": {
+      "method": "wallpaper_missing",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "wallpaper_inventory"
+    },
+    "requires": [
+      "install-center.v2",
+      "wallpaper_pack.v1"
+    ]
+  }
+}

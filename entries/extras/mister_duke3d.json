@@ -1,0 +1,120 @@
+{
+  "schema_version": 2,
+  "id": "mister_duke3d",
+  "category": "extras",
+  "type": "extra",
+  "handler": "mister_duke3d",
+  "name": "MiSTer Duke3D",
+  "author": "neofreno",
+  "date_added": "2026-07-19T00:00:00Z",
+  "description": "MiSTer Duke3D installs the Duke Nukem 3D port for MiSTer. Provide your own DUKE3D.GRP game data file.",
+  "tags": [
+    "duke3d",
+    "port",
+    "fps"
+  ],
+  "visibility": "public",
+  "sort_order": 30,
+  "project_url": "https://github.com/neofreno/Mister_Duke3d",
+  "thumbnail": "assets/thumbnails/extras/mister_duke3d.png",
+  "resolved_thumbnail": "assets/thumbnails/extras/mister_duke3d.png",
+  "gallery": [],
+  "backend": {
+    "kind": "downloader",
+    "execution": "builtin",
+    "legacy_handler": "mister_duke3d",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall",
+      "upload_mister_duke3d_grp"
+    ],
+    "ini": [
+      {
+        "file": "/media/fat/MiSTer.ini",
+        "section": "DUKE3D",
+        "values": {
+          "main": "Mister_duke3d",
+          "vga_scaler": "0"
+        },
+        "write": "upsert",
+        "required": true,
+        "apply_on": [
+          "install",
+          "update",
+          "repair"
+        ],
+        "phase": "before_install",
+        "uninstall": "remove_matching_keys",
+        "legacy_sections": [],
+        "reboot": false
+      },
+      {
+        "file": "/media/fat/MiSTer.ini",
+        "section": "Mister_duke3d",
+        "values": {
+          "main": "Mister_duke3d",
+          "vga_scaler": "0"
+        },
+        "write": "upsert",
+        "required": true,
+        "apply_on": [
+          "install",
+          "update",
+          "repair"
+        ],
+        "phase": "before_install",
+        "uninstall": "remove_matching_keys",
+        "legacy_sections": [],
+        "reboot": false
+      }
+    ],
+    "compatibility": {
+      "adapter_id": "mister_duke3d",
+      "source_refs": {
+        "status_online": "core.extras_mister_duke3d:get_mister_duke3d_status",
+        "status_sd": "core.extras_mister_duke3d:get_mister_duke3d_status_local",
+        "install_online": "core.extras_mister_duke3d:install_or_update_mister_duke3d",
+        "install_sd": "core.extras_mister_duke3d:install_or_update_mister_duke3d_local",
+        "uninstall_online": "core.extras_mister_duke3d:uninstall_mister_duke3d",
+        "uninstall_sd": "core.extras_mister_duke3d:uninstall_mister_duke3d_local"
+      },
+      "notes": "Preserve manual migration, DUKE3D.GRP, executable permissions, version-marker cleanup; INI-only repair. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time.",
+      "execution_scope": "all_operations"
+    },
+    "database": {
+      "id": "MultiDatabases/duke3d",
+      "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/duke3d/db.json",
+      "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/duke3d/db.json",
+      "registration": "existing_or_main",
+      "filter": null,
+      "scope": "named_only",
+      "batch": true
+    },
+    "detection": {
+      "method": "database_markers",
+      "marker_selection": "legacy_top3_any",
+      "require_registration": true,
+      "manual_install": "migrate_update"
+    },
+    "update": {
+      "method": "named_database",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "named_database",
+      "legacy_filter": "!all",
+      "missing_drive_retry": true
+    },
+    "requires": [
+      "install-center.v2",
+      "downloader.v1",
+      "ini.v1",
+      "builtin.mister_duke3d"
+    ]
+  }
+}

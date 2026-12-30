@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "id": "zaparoo",
+  "category": "scripts",
+  "type": "script",
+  "handler": "zaparoo",
+  "name": "zaparoo",
+  "author": "Wizzo",
+  "date_added": "2026-06-23T00:00:00Z",
+  "description": "Zaparoo lets you launch games, media, scripts, and other MiSTer content by scanning NFC cards, tags, barcodes, or other supported readers. It also allows MiSTer Companion to launch games remotely from the ZapScripts tab.",
+  "visibility": "public",
+  "sort_order": 20,
+  "project_url": "https://github.com/ZaparooProject/zaparoo-core",
+  "thumbnail": "assets/thumbnails/scripts/zaparoo.png",
+  "resolved_thumbnail": "assets/thumbnails/scripts/zaparoo.png",
+  "gallery": [],
+  "backend": {
+    "kind": "downloader",
+    "execution": "builtin",
+    "legacy_handler": "zaparoo",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall",
+      "enable_zaparoo_service",
+      "open_zaparoo_web_interface"
+    ],
+    "ini": [],
+    "compatibility": {
+      "adapter_id": "zaparoo",
+      "source_refs": {
+        "install_online": "core.scripts_actions:install_zaparoo",
+        "install_sd": "core.scripts_actions:install_zaparoo_local",
+        "uninstall_online": "core.scripts_actions:uninstall_zaparoo",
+        "uninstall_sd": "core.scripts_actions:uninstall_zaparoo_local"
+      },
+      "notes": "Preserve service/startup state, frontend removal, version checking and named database behaviour; shared database with Zaparoo Frontend. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time.",
+      "execution_scope": "all_operations"
+    },
+    "database": {
+      "id": "ZaparooProject/Zaparoo_MiSTer",
+      "url": "https://raw.githubusercontent.com/ZaparooProject/Zaparoo_MiSTer/db/db.json.zip",
+      "presence_url": "https://raw.githubusercontent.com/ZaparooProject/Zaparoo_MiSTer/db/db.json.zip",
+      "registration": "existing_or_main",
+      "filter": null,
+      "scope": "named_only",
+      "batch": true
+    },
+    "detection": {
+      "method": "database_markers",
+      "marker_selection": "legacy_top3_any",
+      "require_registration": true,
+      "manual_install": "migrate_update"
+    },
+    "update": {
+      "method": "named_database",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "named_database",
+      "legacy_filter": "!all",
+      "missing_drive_retry": true
+    },
+    "requires": [
+      "install-center.v2",
+      "downloader.v1",
+      "builtin.zaparoo"
+    ]
+  }
+}

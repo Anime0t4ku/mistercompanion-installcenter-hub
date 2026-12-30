@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "id": "misterfin",
+  "category": "scripts",
+  "type": "script",
+  "handler": "misterfin",
+  "name": "MiSTerFin",
+  "author": "puddingstudio",
+  "date_added": "2026-07-30T00:00:00Z",
+  "description": "MiSTerFin is a Jellyfin media client for MiSTer. It runs as ARM software from the Scripts menu on the standard menu core, draws through the regular MiSTer framebuffer, and plays media transcoded by Jellyfin through its bundled mplayer-arm.",
+  "visibility": "public",
+  "sort_order": 120,
+  "project_url": "https://github.com/puddingstudio/MiSTerFin",
+  "thumbnail": "assets/thumbnails/scripts/misterfin.png",
+  "resolved_thumbnail": "assets/thumbnails/scripts/misterfin.png",
+  "gallery": [],
+  "backend": {
+    "kind": "downloader",
+    "execution": "declarative",
+    "legacy_handler": "misterfin",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall"
+    ],
+    "ini": [],
+    "compatibility": {
+      "adapter_id": "misterfin",
+      "source_refs": {
+        "install_online": "core.scripts_misterfin:install_or_update_misterfin",
+        "install_sd": "core.scripts_misterfin:install_or_update_misterfin_local",
+        "uninstall_online": "core.scripts_misterfin:uninstall_misterfin",
+        "uninstall_sd": "core.scripts_misterfin:uninstall_misterfin_local"
+      },
+      "notes": "Existing registration uses db.json.zip; old presence scan uses db.json. Preserve separate URLs until tested.",
+      "execution_scope": "fallback_until_parity_verified"
+    },
+    "database": {
+      "id": "MultiDatabases/misterfin",
+      "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/misterfin/db.json.zip",
+      "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/misterfin/db.json",
+      "registration": "existing_or_main",
+      "filter": null,
+      "scope": "named_only",
+      "batch": true
+    },
+    "detection": {
+      "method": "database_markers",
+      "marker_selection": "legacy_top3_any",
+      "require_registration": true,
+      "manual_install": "migrate_update",
+      "unknown_markers": "builtin_fallback"
+    },
+    "update": {
+      "method": "named_database",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "named_database",
+      "legacy_filter": "!all",
+      "missing_drive_retry": true
+    },
+    "requires": [
+      "install-center.v2",
+      "downloader.v1"
+    ]
+  }
+}

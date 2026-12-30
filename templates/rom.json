@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "example_rom",
+  "category": "roms",
+  "type": "rom",
+  "handler": "declarative",
+  "name": "Example rom",
+  "author": "Project author",
+  "date_added": "2026-12-30T00:00:00Z",
+  "description": "Draft example; replace URLs, names and paths before publishing.",
+  "visibility": "template",
+  "sort_order": 999,
+  "backend": {
+    "kind": "rom",
+    "execution": "declarative",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "requires": [
+      "install-center.v2",
+      "rom.v1"
+    ],
+    "actions": [
+      "choose_install_folder",
+      "install_update",
+      "uninstall"
+    ],
+    "ini": [],
+    "detection": {
+      "method": "rom_manifest"
+    },
+    "update": {
+      "method": "rom_manifest_version",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "rom_manifest"
+    }
+  },
+  "version": "1.0",
+  "official_url": "https://example.invalid/project",
+  "system": "NES",
+  "genres": [
+    "Homebrew"
+  ],
+  "redistribution_status": "license",
+  "license_name": "Replace with project license",
+  "license_url": "https://example.invalid/license",
+  "default_install_path": "/games/NES",
+  "allow_custom_install_path": true,
+  "download": {
+    "url": "https://example.invalid/example.nes",
+    "type": "file"
+  }
+}

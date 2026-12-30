@@ -1,0 +1,75 @@
+{
+  "schema_version": 2,
+  "id": "dreamster",
+  "category": "extras",
+  "type": "extra",
+  "handler": "dreamster",
+  "name": "DreamSTer",
+  "author": "skmp",
+  "date_added": "2026-07-18T00:00:00Z",
+  "description": "DreamSTer is an emulation core that uses partial FPGA output to run Dreamcast software on MiSTer. It is currently in pre-release.",
+  "visibility": "public",
+  "sort_order": 40,
+  "project_url": "https://github.com/skmp/DreamSTer",
+  "thumbnail": "assets/thumbnails/extras/dreamster.png",
+  "resolved_thumbnail": "assets/thumbnails/extras/dreamster.png",
+  "gallery": [],
+  "backend": {
+    "kind": "downloader",
+    "execution": "builtin",
+    "legacy_handler": "dreamster",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall",
+      "upload_dreamster_bios"
+    ],
+    "ini": [],
+    "compatibility": {
+      "adapter_id": "dreamster",
+      "source_refs": {
+        "status_online": "core.extras_dreamster:get_dreamster_status",
+        "status_sd": "core.extras_dreamster:get_dreamster_status_local",
+        "install_online": "core.extras_dreamster:install_or_update_dreamster",
+        "install_sd": "core.extras_dreamster:install_or_update_dreamster_local",
+        "uninstall_online": "core.extras_dreamster:uninstall_dreamster",
+        "uninstall_sd": "core.extras_dreamster:uninstall_dreamster_local"
+      },
+      "notes": "Preserve existing BIOS, manual migration and post-install runtime/launcher preparation. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time.",
+      "execution_scope": "all_operations"
+    },
+    "database": {
+      "id": "MultiDatabases/dreamster",
+      "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/dreamster/db.json",
+      "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/dreamster/db.json",
+      "registration": "existing_or_main",
+      "filter": null,
+      "scope": "named_only",
+      "batch": true
+    },
+    "detection": {
+      "method": "database_markers",
+      "marker_selection": "legacy_top3_any",
+      "require_registration": true,
+      "manual_install": "migrate_update"
+    },
+    "update": {
+      "method": "named_database",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "named_database",
+      "legacy_filter": "!all",
+      "missing_drive_retry": true
+    },
+    "requires": [
+      "install-center.v2",
+      "downloader.v1",
+      "builtin.dreamster"
+    ]
+  }
+}

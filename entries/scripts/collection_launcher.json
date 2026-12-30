@@ -1,0 +1,73 @@
+{
+  "schema_version": 2,
+  "id": "collection_launcher",
+  "category": "scripts",
+  "type": "script",
+  "handler": "collection_launcher",
+  "name": "Collection Launcher",
+  "author": "Anime0t4ku",
+  "date_added": "2026-08-04T00:00:00Z",
+  "description": "Launch a GUI for user defined Game Collections.",
+  "visibility": "public",
+  "sort_order": 140,
+  "project_url": "https://github.com/Anime0t4ku/MiSTer-CollectionLauncher",
+  "thumbnail": "assets/thumbnails/scripts/collection_launcher.png",
+  "resolved_thumbnail": "assets/thumbnails/scripts/collection_launcher.png",
+  "gallery": [],
+  "backend": {
+    "kind": "downloader",
+    "execution": "declarative",
+    "legacy_handler": "collection_launcher",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall",
+      "open_collection_launcher_manager"
+    ],
+    "ini": [],
+    "compatibility": {
+      "adapter_id": "collection_launcher",
+      "source_refs": {
+        "install_online": "core.scripts_collection_launcher:install_or_update_collection_launcher",
+        "install_sd": "core.scripts_collection_launcher:install_or_update_collection_launcher_local",
+        "uninstall_online": "core.scripts_collection_launcher:uninstall_collection_launcher",
+        "uninstall_sd": "core.scripts_collection_launcher:uninstall_collection_launcher_local"
+      },
+      "notes": "Reuse current scoped operation and status semantics until equivalence is tested.",
+      "execution_scope": "fallback_until_parity_verified"
+    },
+    "database": {
+      "id": "MultiDatabases/collection-launcher",
+      "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/collection-launcher/db.json",
+      "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/collection-launcher/db.json",
+      "registration": "existing_or_main",
+      "filter": null,
+      "scope": "named_only",
+      "batch": true
+    },
+    "detection": {
+      "method": "database_markers",
+      "marker_selection": "legacy_top3_any",
+      "require_registration": true,
+      "manual_install": "migrate_update",
+      "unknown_markers": "builtin_fallback"
+    },
+    "update": {
+      "method": "named_database",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "named_database",
+      "legacy_filter": "!all",
+      "missing_drive_retry": true
+    },
+    "requires": [
+      "install-center.v2",
+      "downloader.v1"
+    ]
+  }
+}

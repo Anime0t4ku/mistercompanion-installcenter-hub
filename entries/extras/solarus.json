@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "id": "solarus",
+  "category": "extras",
+  "type": "extra",
+  "handler": "solarus",
+  "name": "Solarus",
+  "author": "gmcnaught",
+  "date_added": "2026-07-30T00:00:00Z",
+  "description": "A port of the Solarus 2D action-RPG engine to MiSTer FPGA. Solarus is the open-source Zelda-like engine behind The Legend of Zelda: Mystery of Solarus DX, Ocean's Heart, Yarntown, and many more games.",
+  "visibility": "public",
+  "sort_order": 160,
+  "project_url": "https://github.com/gmcnaught/solarus-mister",
+  "thumbnail": "assets/thumbnails/extras/solarus.png",
+  "resolved_thumbnail": "assets/thumbnails/extras/solarus.png",
+  "gallery": [],
+  "backend": {
+    "kind": "downloader",
+    "execution": "declarative",
+    "legacy_handler": "solarus",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall"
+    ],
+    "ini": [],
+    "compatibility": {
+      "adapter_id": "solarus",
+      "source_refs": {
+        "status_online": "core.extras_solarus:get_solarus_status",
+        "status_sd": "core.extras_solarus:get_solarus_status_local",
+        "install_online": "core.extras_solarus:install_or_update_solarus",
+        "install_sd": "core.extras_solarus:install_or_update_solarus_local",
+        "uninstall_online": "core.extras_solarus:uninstall_solarus",
+        "uninstall_sd": "core.extras_solarus:uninstall_solarus_local"
+      },
+      "notes": "Preserve existing named inspection fallback and registration state; generic marker path first, legacy fallback when unrecognized.",
+      "execution_scope": "fallback_until_parity_verified"
+    },
+    "database": {
+      "id": "MultiDatabases/solarus",
+      "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/solarus/db.json",
+      "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/solarus/db.json",
+      "registration": "existing_or_main",
+      "filter": null,
+      "scope": "named_only",
+      "batch": true
+    },
+    "detection": {
+      "method": "database_markers",
+      "marker_selection": "legacy_top3_any",
+      "require_registration": true,
+      "manual_install": "migrate_update",
+      "unknown_markers": "builtin_fallback"
+    },
+    "update": {
+      "method": "named_database",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "named_database",
+      "legacy_filter": "!all",
+      "missing_drive_retry": true
+    },
+    "requires": [
+      "install-center.v2",
+      "downloader.v1"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "example_file",
+  "category": "extras",
+  "type": "extra",
+  "handler": "declarative",
+  "name": "Example file",
+  "author": "Project author",
+  "date_added": "2026-12-30T00:00:00Z",
+  "description": "Draft example; replace URLs, names and paths before publishing.",
+  "visibility": "template",
+  "sort_order": 999,
+  "backend": {
+    "kind": "file",
+    "execution": "declarative",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "requires": [
+      "install-center.v2",
+      "file.v1"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall"
+    ],
+    "ini": [],
+    "files": [
+      {
+        "source": {
+          "kind": "url",
+          "url": "https://example.invalid/example.dat"
+        },
+        "path": "/media/fat/games/Example/example.dat",
+        "executable": false
+      }
+    ],
+    "detection": {
+      "method": "file_exists",
+      "paths": [
+        "/media/fat/games/Example/example.dat"
+      ],
+      "match": "all"
+    },
+    "update": {
+      "method": "manifest_version",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "tracked_files"
+    }
+  },
+  "version": "1.0.0"
+}

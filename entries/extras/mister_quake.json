@@ -1,0 +1,120 @@
+{
+  "schema_version": 2,
+  "id": "mister_quake",
+  "category": "extras",
+  "type": "extra",
+  "handler": "mister_quake",
+  "name": "MiSTer Quake",
+  "author": "neofreno",
+  "date_added": "2026-07-08T00:00:00Z",
+  "description": "MiSTer Quake installs the Quake port for MiSTer. Provide your own PAK0.PAK and optional PAK1.PAK game data files.",
+  "tags": [
+    "quake",
+    "port",
+    "fps"
+  ],
+  "visibility": "public",
+  "sort_order": 25,
+  "project_url": "https://github.com/neofreno/Mister_Quake",
+  "thumbnail": "assets/thumbnails/extras/mister_quake.png",
+  "resolved_thumbnail": "assets/thumbnails/extras/mister_quake.png",
+  "gallery": [],
+  "backend": {
+    "kind": "downloader",
+    "execution": "builtin",
+    "legacy_handler": "mister_quake",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall",
+      "upload_mister_quake_paks"
+    ],
+    "ini": [
+      {
+        "file": "/media/fat/MiSTer.ini",
+        "section": "Quake",
+        "values": {
+          "main": "MiSTer_Quake",
+          "vga_scaler": "0"
+        },
+        "write": "upsert",
+        "required": true,
+        "apply_on": [
+          "install",
+          "update",
+          "repair"
+        ],
+        "phase": "before_install",
+        "uninstall": "remove_matching_keys",
+        "legacy_sections": [],
+        "reboot": false
+      },
+      {
+        "file": "/media/fat/MiSTer.ini",
+        "section": "MiSTer_Quake",
+        "values": {
+          "main": "MiSTer_Quake",
+          "vga_scaler": "0"
+        },
+        "write": "upsert",
+        "required": true,
+        "apply_on": [
+          "install",
+          "update",
+          "repair"
+        ],
+        "phase": "before_install",
+        "uninstall": "remove_matching_keys",
+        "legacy_sections": [],
+        "reboot": false
+      }
+    ],
+    "compatibility": {
+      "adapter_id": "mister_quake",
+      "source_refs": {
+        "status_online": "core.extras_mister_quake:get_mister_quake_status",
+        "status_sd": "core.extras_mister_quake:get_mister_quake_status_local",
+        "install_online": "core.extras_mister_quake:install_or_update_mister_quake",
+        "install_sd": "core.extras_mister_quake:install_or_update_mister_quake_local",
+        "uninstall_online": "core.extras_mister_quake:uninstall_mister_quake",
+        "uninstall_sd": "core.extras_mister_quake:uninstall_mister_quake_local"
+      },
+      "notes": "Preserve manual migration, imported PAKs, executable permissions, and old version-marker cleanup; INI-only repair. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time.",
+      "execution_scope": "all_operations"
+    },
+    "database": {
+      "id": "MultiDatabases/mister-quake",
+      "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/mister-quake/db.json",
+      "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/mister-quake/db.json",
+      "registration": "existing_or_main",
+      "filter": null,
+      "scope": "named_only",
+      "batch": true
+    },
+    "detection": {
+      "method": "database_markers",
+      "marker_selection": "legacy_top3_any",
+      "require_registration": true,
+      "manual_install": "migrate_update"
+    },
+    "update": {
+      "method": "named_database",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "named_database",
+      "legacy_filter": "!all",
+      "missing_drive_retry": true
+    },
+    "requires": [
+      "install-center.v2",
+      "downloader.v1",
+      "ini.v1",
+      "builtin.mister_quake"
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "id": "dav_browser",
+  "category": "scripts",
+  "type": "script",
+  "handler": "dav_browser",
+  "name": "dav_browser",
+  "author": "Anime0t4ku",
+  "date_added": "2026-06-23T00:00:00Z",
+  "description": "DAV Browser lets your MiSTer browse a WebDAV server, such as a NAS or remote file server, download ROMs or files, and optionally launch them after downloading.",
+  "visibility": "public",
+  "sort_order": 70,
+  "project_url": "https://github.com/Anime0t4ku/0t4ku-mister-scripts",
+  "thumbnail": "assets/thumbnails/scripts/dav_browser.png",
+  "resolved_thumbnail": "assets/thumbnails/scripts/dav_browser.png",
+  "gallery": [],
+  "backend": {
+    "kind": "script",
+    "execution": "builtin",
+    "legacy_handler": "dav_browser",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall",
+      "configure_dav_browser",
+      "remove_dav_browser_config"
+    ],
+    "ini": [],
+    "compatibility": {
+      "adapter_id": "dav_browser",
+      "source_refs": {
+        "install_online": "core.scripts_actions:install_dav_browser",
+        "install_sd": "core.scripts_actions:install_dav_browser_local",
+        "uninstall_online": "core.scripts_actions:uninstall_dav_browser",
+        "uninstall_sd": "core.scripts_actions:uninstall_dav_browser_local"
+      },
+      "notes": "Preserve rclone/bootstrap, connection config and configuration removal. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time.",
+      "execution_scope": "all_operations"
+    },
+    "files": [
+      {
+        "source": {
+          "kind": "url",
+          "url": "https://raw.githubusercontent.com/Anime0t4ku/0t4ku-mister-scripts/main/Scripts/dav_browser.sh"
+        },
+        "path": "/media/fat/Scripts/dav_browser.sh",
+        "executable": true
+      }
+    ],
+    "detection": {
+      "method": "file_exists",
+      "paths": [
+        "/media/fat/Scripts/dav_browser.sh"
+      ],
+      "match": "all"
+    },
+    "update": {
+      "method": "script_version",
+      "enabled": true,
+      "source_url": "https://raw.githubusercontent.com/Anime0t4ku/0t4ku-mister-scripts/main/Scripts/dav_browser.sh",
+      "version_path": "/media/fat/Scripts/dav_browser.sh",
+      "missing_version": "update_available"
+    },
+    "uninstall": {
+      "method": "tracked_files"
+    },
+    "requires": [
+      "install-center.v2",
+      "script.v1",
+      "builtin.dav_browser"
+    ]
+  }
+}

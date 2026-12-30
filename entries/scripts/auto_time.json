@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "id": "auto_time",
+  "category": "scripts",
+  "type": "script",
+  "handler": "auto_time",
+  "name": "auto_time",
+  "author": "Anime0t4ku",
+  "date_added": "2026-06-23T00:00:00Z",
+  "description": "auto_time automatically detects your timezone and applies the correct date and time to your MiSTer.",
+  "visibility": "public",
+  "sort_order": 50,
+  "project_url": "https://github.com/Anime0t4ku/0t4ku-mister-scripts",
+  "thumbnail": "assets/thumbnails/scripts/auto_time.png",
+  "resolved_thumbnail": "assets/thumbnails/scripts/auto_time.png",
+  "gallery": [],
+  "backend": {
+    "kind": "script",
+    "execution": "declarative",
+    "legacy_handler": "auto_time",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall"
+    ],
+    "ini": [],
+    "compatibility": {
+      "adapter_id": "auto_time",
+      "source_refs": {
+        "install_online": "core.scripts_actions:install_auto_time",
+        "install_sd": "core.scripts_actions:install_auto_time_local",
+        "uninstall_online": "core.scripts_actions:uninstall_auto_time",
+        "uninstall_sd": "core.scripts_actions:uninstall_auto_time_local"
+      },
+      "notes": "Reuse current scoped operation and status semantics until equivalence is tested.",
+      "execution_scope": "fallback_until_parity_verified"
+    },
+    "files": [
+      {
+        "source": {
+          "kind": "url",
+          "url": "https://raw.githubusercontent.com/Anime0t4ku/0t4ku-mister-scripts/main/Scripts/auto_time.sh"
+        },
+        "path": "/media/fat/Scripts/auto_time.sh",
+        "executable": true
+      }
+    ],
+    "detection": {
+      "method": "file_exists",
+      "paths": [
+        "/media/fat/Scripts/auto_time.sh"
+      ],
+      "match": "all"
+    },
+    "update": {
+      "method": "script_version",
+      "enabled": true,
+      "source_url": "https://raw.githubusercontent.com/Anime0t4ku/0t4ku-mister-scripts/main/Scripts/auto_time.sh",
+      "version_path": "/media/fat/Scripts/auto_time.sh",
+      "missing_version": "update_available"
+    },
+    "uninstall": {
+      "method": "tracked_files"
+    },
+    "requires": [
+      "install-center.v2",
+      "script.v1"
+    ]
+  }
+}

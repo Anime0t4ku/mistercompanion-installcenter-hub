@@ -1,0 +1,107 @@
+{
+  "schema_version": 2,
+  "id": "physical_disc_cores",
+  "category": "cores",
+  "type": "core",
+  "handler": "physical_disc_cores",
+  "name": "Physical Disc Cores",
+  "author": "Anime0t4ku",
+  "date_added": "2026-07-21T00:00:00Z",
+  "description": "Adds physical CD support to selected MiSTer cores using compatible external USB CD/DVD drives. Compatibility and performance may vary depending on the drive.",
+  "visibility": "public",
+  "sort_order": 22,
+  "project_url": "https://github.com/Anime0t4ku/Main_MiSTer_Physical_Disc",
+  "thumbnail": "assets/thumbnails/cores/physical_disc_cores.png",
+  "resolved_thumbnail": "assets/thumbnails/cores/physical_disc_cores.png",
+  "gallery": [],
+  "backend": {
+    "kind": "downloader",
+    "execution": "builtin",
+    "legacy_handler": "physical_disc_cores",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall",
+      "toggle_physical_disc_auto_detection",
+      "manage_physical_disc_overrides"
+    ],
+    "ini": [
+      {
+        "file": "/media/fat/MiSTer.ini",
+        "section": "A0CD-*",
+        "values": {
+          "main": "MiSTer_Physical-CD"
+        },
+        "write": "upsert",
+        "required": true,
+        "apply_on": [
+          "install",
+          "update",
+          "repair"
+        ],
+        "phase": "before_install",
+        "uninstall": "remove_matching_section",
+        "legacy_sections": [
+          {
+            "section": "CD-*",
+            "values": {
+              "main": "MiSTer_Physical-CD"
+            }
+          }
+        ],
+        "reboot": true
+      }
+    ],
+    "compatibility": {
+      "adapter_id": "physical_disc_cores",
+      "source_refs": {
+        "status_online": "core.extras_physical_disc:get_physical_disc_status",
+        "status_sd": "core.extras_physical_disc:get_physical_disc_status_local",
+        "install_online": "core.extras_physical_disc:install_or_update_physical_disc",
+        "install_sd": "core.extras_physical_disc:install_or_update_physical_disc_local",
+        "uninstall_online": "core.extras_physical_disc:uninstall_physical_disc",
+        "uninstall_sd": "core.extras_physical_disc:uninstall_physical_disc_local"
+      },
+      "notes": "Preserve [CD-*] migration, [A0CD-*] repair, auto disc detection, overrides, executable flags and soft reboot result. Legacy cleanup removes both named sections; adapter retains existing semantics. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time.",
+      "execution_scope": "all_operations"
+    },
+    "database": {
+      "id": "MultiDatabases/physical-disc",
+      "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/physical-disc/db.json",
+      "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/physical-disc/db.json",
+      "registration": "existing_or_main",
+      "filter": null,
+      "scope": "named_only",
+      "batch": true
+    },
+    "detection": {
+      "method": "database_markers",
+      "marker_selection": "legacy_top3_any",
+      "require_registration": true,
+      "manual_install": "migrate_update"
+    },
+    "update": {
+      "method": "named_database",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "named_database",
+      "legacy_filter": "!all",
+      "missing_drive_retry": true
+    },
+    "requires": [
+      "install-center.v2",
+      "downloader.v1",
+      "ini.v1",
+      "builtin.physical_disc_cores"
+    ],
+    "result": {
+      "install": "soft_reboot",
+      "uninstall": "soft_reboot"
+    }
+  }
+}

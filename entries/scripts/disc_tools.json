@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "id": "disc_tools",
+  "category": "scripts",
+  "type": "script",
+  "handler": "disc_tools",
+  "name": "Disc Tools",
+  "author": "Anime0t4ku",
+  "date_added": "2026-08-16T00:00:00Z",
+  "description": "Rip and burn physical discs directly on MiSTer FPGA.",
+  "visibility": "public",
+  "sort_order": 160,
+  "project_url": "https://github.com/Anime0t4ku/MiSTer-Disc-Tools",
+  "thumbnail": "assets/thumbnails/scripts/disc_tools.png",
+  "resolved_thumbnail": "assets/thumbnails/scripts/disc_tools.png",
+  "gallery": [],
+  "backend": {
+    "kind": "downloader",
+    "execution": "declarative",
+    "legacy_handler": "disc_tools",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall"
+    ],
+    "ini": [],
+    "compatibility": {
+      "adapter_id": "disc_tools",
+      "source_refs": {
+        "install_online": "core.scripts_disc_tools:install_or_update_disc_tools",
+        "install_sd": "core.scripts_disc_tools:install_or_update_disc_tools_local",
+        "uninstall_online": "core.scripts_disc_tools:uninstall_disc_tools",
+        "uninstall_sd": "core.scripts_disc_tools:uninstall_disc_tools_local"
+      },
+      "notes": "Reuse current scoped operation and status semantics until equivalence is tested.",
+      "execution_scope": "fallback_until_parity_verified"
+    },
+    "database": {
+      "id": "MultiDatabases/disc-tools",
+      "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/disc-tools/db.json",
+      "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/disc-tools/db.json",
+      "registration": "existing_or_main",
+      "filter": null,
+      "scope": "named_only",
+      "batch": true
+    },
+    "detection": {
+      "method": "database_markers",
+      "marker_selection": "legacy_top3_any",
+      "require_registration": true,
+      "manual_install": "migrate_update",
+      "unknown_markers": "builtin_fallback"
+    },
+    "update": {
+      "method": "named_database",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "named_database",
+      "legacy_filter": "!all",
+      "missing_drive_retry": true
+    },
+    "requires": [
+      "install-center.v2",
+      "downloader.v1"
+    ]
+  }
+}

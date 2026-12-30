@@ -1,0 +1,58 @@
+{
+  "schema_version": 2,
+  "id": "example_script",
+  "category": "scripts",
+  "type": "script",
+  "handler": "declarative",
+  "name": "Example script",
+  "author": "Project author",
+  "date_added": "2026-12-30T00:00:00Z",
+  "description": "Draft example; replace URLs, names and paths before publishing.",
+  "visibility": "template",
+  "sort_order": 999,
+  "backend": {
+    "kind": "script",
+    "execution": "declarative",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "requires": [
+      "install-center.v2",
+      "script.v1"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall"
+    ],
+    "ini": [],
+    "files": [
+      {
+        "source": {
+          "kind": "url",
+          "url": "https://example.invalid/example.sh"
+        },
+        "path": "/media/fat/Scripts/example.sh",
+        "executable": true
+      }
+    ],
+    "detection": {
+      "method": "file_exists",
+      "paths": [
+        "/media/fat/Scripts/example.sh"
+      ],
+      "match": "all"
+    },
+    "update": {
+      "method": "script_version",
+      "enabled": true,
+      "source_url": "https://example.invalid/example.sh",
+      "version_path": "/media/fat/Scripts/example.sh",
+      "missing_version": "update_available"
+    },
+    "uninstall": {
+      "method": "tracked_files"
+    }
+  }
+}

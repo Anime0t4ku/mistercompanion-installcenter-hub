@@ -1,0 +1,79 @@
+{
+  "schema_version": 2,
+  "id": "paprium_megadrive",
+  "category": "cores",
+  "type": "core",
+  "handler": "paprium_megadrive",
+  "name": "Paprium MegaDrive",
+  "author": "Pezz82",
+  "date_added": "2026-06-23T00:00:00Z",
+  "description": "Installs Pezz82’s customized MegaDrive core for running Paprium. This only installs the core and launcher. Provide your own ROM and make sure you use the correct ROM version with WAV files, not the MP3 files.",
+  "visibility": "public",
+  "sort_order": 20,
+  "project_url": "https://github.com/MisterPezz82/Paprium_MegaDrive_MiSTer",
+  "thumbnail": "assets/thumbnails/cores/paprium_megadrive.png",
+  "resolved_thumbnail": "assets/thumbnails/cores/paprium_megadrive.png",
+  "gallery": [],
+  "backend": {
+    "kind": "downloader",
+    "execution": "builtin",
+    "legacy_handler": "paprium_megadrive",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall",
+      "open_paprium_game_folder"
+    ],
+    "ini": [],
+    "compatibility": {
+      "adapter_id": "paprium_megadrive",
+      "source_refs": {
+        "status_online": "core.extras_paprium_megadrive:get_paprium_megadrive_status",
+        "status_sd": "core.extras_paprium_megadrive:get_paprium_megadrive_status_local",
+        "install_online": "core.extras_paprium_megadrive:install_or_update_paprium_megadrive",
+        "install_sd": "core.extras_paprium_megadrive:install_or_update_paprium_megadrive_local",
+        "uninstall_online": "core.extras_paprium_megadrive:uninstall_paprium_megadrive",
+        "uninstall_sd": "core.extras_paprium_megadrive:uninstall_paprium_megadrive_local"
+      },
+      "notes": "Preserve manual migration, game folder and soft reboot requirement. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time.",
+      "execution_scope": "all_operations"
+    },
+    "database": {
+      "id": "MultiDatabases/paprium",
+      "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/paprium/db.json",
+      "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/paprium/db.json",
+      "registration": "existing_or_main",
+      "filter": null,
+      "scope": "named_only",
+      "batch": true
+    },
+    "detection": {
+      "method": "database_markers",
+      "marker_selection": "legacy_top3_any",
+      "require_registration": true,
+      "manual_install": "migrate_update"
+    },
+    "update": {
+      "method": "named_database",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "named_database",
+      "legacy_filter": "!all",
+      "missing_drive_retry": true
+    },
+    "requires": [
+      "install-center.v2",
+      "downloader.v1",
+      "builtin.paprium_megadrive"
+    ],
+    "result": {
+      "install": "soft_reboot",
+      "uninstall": "soft_reboot"
+    }
+  }
+}

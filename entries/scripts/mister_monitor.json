@@ -1,0 +1,71 @@
+{
+  "schema_version": 2,
+  "id": "mister_monitor",
+  "category": "scripts",
+  "type": "script",
+  "handler": "mister_monitor",
+  "name": "MiSTer Monitor",
+  "author": "chipster6502",
+  "date_added": "2026-08-22T00:00:00Z",
+  "description": "Displays real-time game artwork, game information, system statistics, storage status, and network details from MiSTer on supported ESP32-based screens. The display firmware is installed separately for the supported hardware.",
+  "visibility": "public",
+  "sort_order": 125,
+  "project_url": "https://github.com/chipster6502/MiSTer_monitor",
+  "thumbnail": "assets/thumbnails/scripts/mister_monitor.png",
+  "resolved_thumbnail": "assets/thumbnails/scripts/mister_monitor.png",
+  "gallery": [],
+  "backend": {
+    "kind": "downloader",
+    "execution": "declarative",
+    "legacy_handler": "mister_monitor",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "actions": [
+      "install_update",
+      "uninstall"
+    ],
+    "ini": [],
+    "compatibility": {
+      "adapter_id": "mister_monitor",
+      "source_refs": {
+        "install_online": "core.scripts_mister_monitor:install_or_update_mister_monitor",
+        "install_sd": "core.scripts_mister_monitor:install_or_update_mister_monitor_local",
+        "uninstall_online": "core.scripts_mister_monitor:uninstall_mister_monitor",
+        "uninstall_sd": "core.scripts_mister_monitor:uninstall_mister_monitor_local"
+      },
+      "notes": "Reuse current scoped operation and status semantics until equivalence is tested.",
+      "execution_scope": "fallback_until_parity_verified"
+    },
+    "database": {
+      "id": "chipster6502/MiSTer_monitor_DB",
+      "url": "https://raw.githubusercontent.com/chipster6502/MiSTer_monitor_DB/db/db.json.zip",
+      "presence_url": "https://raw.githubusercontent.com/chipster6502/MiSTer_monitor_DB/db/db.json.zip",
+      "registration": "existing_or_main",
+      "filter": null,
+      "scope": "named_only",
+      "batch": false
+    },
+    "detection": {
+      "method": "database_markers",
+      "marker_selection": "legacy_top3_any",
+      "require_registration": true,
+      "manual_install": "migrate_update",
+      "unknown_markers": "builtin_fallback"
+    },
+    "update": {
+      "method": "named_database",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "named_database",
+      "legacy_filter": "!all",
+      "missing_drive_retry": true
+    },
+    "requires": [
+      "install-center.v2",
+      "downloader.v1"
+    ]
+  }
+}

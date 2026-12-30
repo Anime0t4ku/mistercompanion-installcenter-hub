@@ -1,0 +1,941 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "category": {
+      "enum": [
+        "scripts",
+        "cores",
+        "extras",
+        "roms",
+        "wallpaper_packs"
+      ]
+    },
+    "type": {
+      "enum": [
+        "script",
+        "core",
+        "extra",
+        "rom",
+        "wallpaper_pack"
+      ]
+    },
+    "handler": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1
+    },
+    "date_added": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "visibility": {
+      "enum": [
+        "public",
+        "hidden",
+        "template"
+      ]
+    },
+    "sort_order": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "backend": {
+      "$ref": "#/$defs/backend"
+    },
+    "thumbnail": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "resolved_thumbnail": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "gallery": {
+      "type": "array"
+    },
+    "project_url": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$",
+          "format": "uri"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "official_url": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$",
+          "format": "uri"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "release_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "license_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "license_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "redistribution_status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "redistribution_notes": {
+      "type": "string",
+      "minLength": 1
+    },
+    "system": {
+      "type": "string",
+      "minLength": 1
+    },
+    "genres": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "default_install_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "allow_custom_install_path": {
+      "type": "boolean"
+    },
+    "download": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$",
+          "format": "uri"
+        },
+        "type": {
+          "enum": [
+            "file",
+            "archive"
+          ]
+        },
+        "filename": {
+          "type": "string",
+          "minLength": 1
+        },
+        "install_extensions": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "url",
+        "type"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "category",
+    "type",
+    "handler",
+    "name",
+    "author",
+    "date_added",
+    "description",
+    "visibility",
+    "sort_order",
+    "backend"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "rom"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "version",
+          "default_install_path",
+          "download",
+          "redistribution_status"
+        ]
+      }
+    }
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ini": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^/media/fat/[^\\r\\n\\x00]+$"
+        },
+        "section": {
+          "type": "string",
+          "pattern": "^[^\\[\\]\\r\\n\\x00]+$",
+          "maxLength": 128
+        },
+        "values": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[^\\r\\n\\x00]*$",
+            "maxLength": 2048
+          }
+        },
+        "write": {
+          "enum": [
+            "upsert",
+            "if_absent"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "apply_on": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "install",
+              "update",
+              "repair"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "phase": {
+          "enum": [
+            "before_install",
+            "after_install"
+          ]
+        },
+        "uninstall": {
+          "enum": [
+            "remove_matching_keys",
+            "remove_matching_section",
+            "keep"
+          ]
+        },
+        "legacy_sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "section": {
+                "type": "string",
+                "pattern": "^[^\\[\\]\\r\\n\\x00]+$",
+                "maxLength": 128
+              },
+              "values": {
+                "type": "object",
+                "minProperties": 1,
+                "propertyNames": {
+                  "pattern": "^[A-Za-z0-9_.-]+$"
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^[^\\r\\n\\x00]*$",
+                  "maxLength": 2048
+                }
+              }
+            },
+            "required": [
+              "section",
+              "values"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "reboot": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "file",
+        "section",
+        "values",
+        "write",
+        "required",
+        "apply_on",
+        "phase",
+        "uninstall",
+        "legacy_sections",
+        "reboot"
+      ],
+      "additionalProperties": false
+    },
+    "source": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "url"
+            },
+            "url": {
+              "type": "string",
+              "pattern": "^https://[^\\s]+$",
+              "format": "uri"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "kind",
+            "url"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "github_release"
+            },
+            "repo": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+            },
+            "asset_suffix": {
+              "type": "string",
+              "pattern": "^[^\\r\\n\\x00]*$",
+              "maxLength": 2048
+            }
+          },
+          "required": [
+            "kind",
+            "repo",
+            "asset_suffix"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "file": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^/media/fat/[^\\r\\n\\x00]+$"
+        },
+        "executable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source",
+        "path",
+        "executable"
+      ],
+      "additionalProperties": false
+    },
+    "database": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.\\-/]+$",
+          "maxLength": 150
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$",
+          "format": "uri"
+        },
+        "presence_url": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$",
+          "format": "uri"
+        },
+        "registration": {
+          "const": "existing_or_main"
+        },
+        "filter": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[^\\r\\n\\x00]*$",
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope": {
+          "const": "named_only"
+        },
+        "batch": {
+          "type": "boolean"
+        },
+        "shared_with": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        }
+      },
+      "required": [
+        "id",
+        "url",
+        "presence_url",
+        "registration",
+        "filter",
+        "scope",
+        "batch"
+      ],
+      "additionalProperties": false
+    },
+    "compatibility": {
+      "type": "object",
+      "properties": {
+        "adapter_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "source_refs": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^core\\.[a-z0-9_]+:[A-Za-z0-9_]+$"
+          }
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "execution_scope": {
+          "enum": [
+            "all_operations",
+            "fallback_until_parity_verified"
+          ]
+        }
+      },
+      "required": [
+        "adapter_id",
+        "source_refs",
+        "notes",
+        "execution_scope"
+      ],
+      "additionalProperties": false
+    },
+    "backend": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "downloader",
+            "script",
+            "file",
+            "archive",
+            "rom",
+            "wallpaper_pack",
+            "custom"
+          ]
+        },
+        "execution": {
+          "enum": [
+            "declarative",
+            "builtin"
+          ]
+        },
+        "legacy_handler": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "modes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "online",
+              "sd_card"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "ini": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ini"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "compatibility": {
+          "$ref": "#/$defs/compatibility"
+        },
+        "database": {
+          "$ref": "#/$defs/database"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/file"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "archive": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "$ref": "#/$defs/source"
+            },
+            "format": {
+              "enum": [
+                "zip",
+                "tar.gz"
+              ]
+            },
+            "members": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "member": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "path": {
+                    "type": "string",
+                    "pattern": "^/media/fat/[^\\r\\n\\x00]+$"
+                  },
+                  "executable": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "member",
+                  "path",
+                  "executable"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "source",
+            "format",
+            "members"
+          ],
+          "additionalProperties": false
+        },
+        "wallpaper": {
+          "type": "object",
+          "properties": {
+            "database_url": {
+              "type": "string",
+              "pattern": "^https://[^\\s]+$",
+              "format": "uri"
+            },
+            "raw_base": {
+              "type": "string",
+              "pattern": "^https://[^\\s]+$",
+              "format": "uri"
+            },
+            "target": {
+              "type": "string",
+              "pattern": "^/media/fat/[^\\r\\n\\x00]+$"
+            },
+            "variants": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "169",
+                  "43"
+                ]
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "variant_43_tokens": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "database_url",
+            "raw_base",
+            "target",
+            "variants",
+            "variant_43_tokens"
+          ],
+          "additionalProperties": false
+        },
+        "detection": {
+          "type": "object",
+          "properties": {
+            "method": {
+              "enum": [
+                "database_markers",
+                "file_exists",
+                "rom_manifest",
+                "wallpaper_inventory",
+                "builtin"
+              ]
+            },
+            "marker_selection": {
+              "enum": [
+                "legacy_top3_any",
+                "explicit"
+              ]
+            },
+            "require_registration": {
+              "type": "boolean"
+            },
+            "manual_install": {
+              "enum": [
+                "migrate_update"
+              ]
+            },
+            "unknown_markers": {
+              "enum": [
+                "builtin_fallback",
+                "unknown"
+              ]
+            },
+            "paths": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^/media/fat/[^\\r\\n\\x00]+$"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "match": {
+              "enum": [
+                "all",
+                "any"
+              ]
+            }
+          },
+          "required": [
+            "method"
+          ],
+          "additionalProperties": false
+        },
+        "update": {
+          "type": "object",
+          "properties": {
+            "method": {
+              "enum": [
+                "named_database",
+                "script_version",
+                "rom_manifest_version",
+                "wallpaper_missing",
+                "builtin",
+                "none",
+                "manifest_version"
+              ]
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "source_url": {
+              "type": "string",
+              "pattern": "^https://[^\\s]+$",
+              "format": "uri"
+            },
+            "version_path": {
+              "type": "string",
+              "pattern": "^/media/fat/[^\\r\\n\\x00]+$"
+            },
+            "missing_version": {
+              "enum": [
+                "update_available"
+              ]
+            }
+          },
+          "required": [
+            "method",
+            "enabled"
+          ],
+          "additionalProperties": false
+        },
+        "uninstall": {
+          "type": "object",
+          "properties": {
+            "method": {
+              "enum": [
+                "named_database",
+                "tracked_files",
+                "rom_manifest",
+                "wallpaper_inventory",
+                "builtin"
+              ]
+            },
+            "legacy_filter": {
+              "const": "!all"
+            },
+            "missing_drive_retry": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "method"
+          ],
+          "additionalProperties": false
+        },
+        "result": {
+          "type": "object",
+          "properties": {
+            "install": {
+              "enum": [
+                "none",
+                "soft_reboot"
+              ]
+            },
+            "uninstall": {
+              "enum": [
+                "none",
+                "soft_reboot"
+              ]
+            }
+          },
+          "required": [
+            "install",
+            "uninstall"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "execution",
+        "modes",
+        "actions",
+        "ini",
+        "requires",
+        "detection",
+        "update",
+        "uninstall"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "downloader"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "database"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "script"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "files"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "file"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "files"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "archive"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "archive"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "wallpaper_pack"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "wallpaper"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "execution": {
+                "const": "builtin"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "legacy_handler",
+              "compatibility"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "custom"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "execution": {
+                "const": "builtin"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "title": "Install Center entry v2"
+}

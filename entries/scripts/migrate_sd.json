@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "id": "migrate_sd",
+  "category": "scripts",
+  "type": "script",
+  "handler": "migrate_sd",
+  "name": "migrate_sd",
+  "author": "Natrox",
+  "date_added": "2026-06-23T00:00:00Z",
+  "description": "migrate_sd helps migrate an existing MiSTer SD card setup to another SD card, such as when moving to a larger card.",
+  "visibility": "public",
+  "sort_order": 30,
+  "project_url": "https://github.com/Natrox/MiSTer_Utils_Natrox",
+  "thumbnail": "assets/thumbnails/scripts/migrate_sd.png",
+  "resolved_thumbnail": "assets/thumbnails/scripts/migrate_sd.png",
+  "gallery": [],
+  "backend": {
+    "kind": "script",
+    "execution": "declarative",
+    "legacy_handler": "migrate_sd",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "actions": [
+      "install_update",
+      "uninstall"
+    ],
+    "ini": [],
+    "compatibility": {
+      "adapter_id": "migrate_sd",
+      "source_refs": {
+        "install_online": "core.scripts_actions:install_migrate_sd",
+        "install_sd": "core.scripts_actions:install_migrate_sd_local",
+        "uninstall_online": "core.scripts_actions:uninstall_migrate_sd",
+        "uninstall_sd": "core.scripts_actions:uninstall_migrate_sd_local"
+      },
+      "notes": "Reuse current scoped operation and status semantics until equivalence is tested.",
+      "execution_scope": "fallback_until_parity_verified"
+    },
+    "files": [
+      {
+        "source": {
+          "kind": "url",
+          "url": "https://raw.githubusercontent.com/Natrox/MiSTer_Utils_Natrox/main/scripts/migrate_sd.sh"
+        },
+        "path": "/media/fat/Scripts/migrate_sd.sh",
+        "executable": true
+      }
+    ],
+    "detection": {
+      "method": "file_exists",
+      "paths": [
+        "/media/fat/Scripts/migrate_sd.sh"
+      ],
+      "match": "all"
+    },
+    "update": {
+      "method": "none",
+      "enabled": false
+    },
+    "uninstall": {
+      "method": "tracked_files"
+    },
+    "requires": [
+      "install-center.v2",
+      "script.v1"
+    ]
+  }
+}

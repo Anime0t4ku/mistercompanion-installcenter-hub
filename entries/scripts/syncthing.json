@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "id": "syncthing",
+  "category": "scripts",
+  "type": "script",
+  "handler": "syncthing",
+  "name": "syncthing",
+  "author": "Anime0t4ku",
+  "date_added": "2026-06-23T00:00:00Z",
+  "description": "Syncthing is a peer-to-peer file synchronization tool. On MiSTer, it can be used to sync folders such as saves or other files with your PC, NAS, or other devices.",
+  "visibility": "public",
+  "sort_order": 100,
+  "project_url": "https://github.com/Anime0t4ku/0t4ku-mister-scripts",
+  "thumbnail": "assets/thumbnails/scripts/syncthing.png",
+  "resolved_thumbnail": "assets/thumbnails/scripts/syncthing.png",
+  "gallery": [],
+  "backend": {
+    "kind": "script",
+    "execution": "builtin",
+    "legacy_handler": "syncthing",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall",
+      "toggle_syncthing_start_on_boot",
+      "open_syncthing_web_config"
+    ],
+    "ini": [],
+    "compatibility": {
+      "adapter_id": "syncthing",
+      "source_refs": {
+        "install_online": "core.scripts_actions:install_syncthing",
+        "install_sd": "core.scripts_actions:install_syncthing_local",
+        "uninstall_online": "core.scripts_actions:uninstall_syncthing",
+        "uninstall_sd": "core.scripts_actions:uninstall_syncthing_local"
+      },
+      "notes": "Preserve pinned ARM binary, service helpers, boot toggle and web config. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time.",
+      "execution_scope": "all_operations"
+    },
+    "files": [
+      {
+        "source": {
+          "kind": "url",
+          "url": "https://raw.githubusercontent.com/Anime0t4ku/0t4ku-mister-scripts/main/Scripts/syncthing.sh"
+        },
+        "path": "/media/fat/Scripts/syncthing.sh",
+        "executable": true
+      }
+    ],
+    "detection": {
+      "method": "file_exists",
+      "paths": [
+        "/media/fat/Scripts/syncthing.sh"
+      ],
+      "match": "all"
+    },
+    "update": {
+      "method": "script_version",
+      "enabled": true,
+      "source_url": "https://raw.githubusercontent.com/Anime0t4ku/0t4ku-mister-scripts/main/Scripts/syncthing.sh",
+      "version_path": "/media/fat/Scripts/syncthing.sh",
+      "missing_version": "update_available"
+    },
+    "uninstall": {
+      "method": "tracked_files"
+    },
+    "requires": [
+      "install-center.v2",
+      "script.v1",
+      "builtin.syncthing"
+    ]
+  }
+}

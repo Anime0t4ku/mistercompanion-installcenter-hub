@@ -1,0 +1,83 @@
+{
+  "schema_version": 2,
+  "id": "example_downloader_ini",
+  "category": "cores",
+  "type": "core",
+  "handler": "declarative",
+  "name": "Example Downloader with required INI",
+  "author": "Project author",
+  "date_added": "2026-12-30T00:00:00Z",
+  "description": "Draft example; replace URLs, names and paths before publishing.",
+  "visibility": "template",
+  "sort_order": 999,
+  "backend": {
+    "kind": "downloader",
+    "execution": "declarative",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "requires": [
+      "install-center.v2",
+      "downloader.v1",
+      "ini.v1"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall"
+    ],
+    "ini": [
+      {
+        "file": "/media/fat/MiSTer.ini",
+        "section": "Example",
+        "values": {
+          "main": "MiSTer_Example"
+        },
+        "write": "upsert",
+        "required": true,
+        "apply_on": [
+          "install",
+          "update",
+          "repair"
+        ],
+        "phase": "before_install",
+        "uninstall": "remove_matching_keys",
+        "legacy_sections": [
+          {
+            "section": "Old Example",
+            "values": {
+              "main": "MiSTer_Example"
+            }
+          }
+        ],
+        "reboot": false
+      }
+    ],
+    "database": {
+      "id": "example/project",
+      "url": "https://example.invalid/db.json",
+      "presence_url": "https://example.invalid/db.json",
+      "registration": "existing_or_main",
+      "filter": null,
+      "scope": "named_only",
+      "batch": true
+    },
+    "detection": {
+      "method": "database_markers",
+      "marker_selection": "legacy_top3_any",
+      "require_registration": true,
+      "manual_install": "migrate_update",
+      "unknown_markers": "unknown"
+    },
+    "update": {
+      "method": "named_database",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "named_database",
+      "legacy_filter": "!all",
+      "missing_drive_retry": true
+    }
+  }
+}

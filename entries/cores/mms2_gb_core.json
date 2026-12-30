@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "id": "mms2_gb_core",
+  "category": "cores",
+  "type": "core",
+  "handler": "mms2_gb_core",
+  "name": "MMS2 GB Core",
+  "author": "Heber",
+  "date_added": "2026-06-23T00:00:00Z",
+  "description": "Installs Heber’s custom GB core for MMS2 with physical cartridge support.\n\nThe core is installed in a separate custom location and adds a MiSTer home screen shortcut for directly loading cartridges. This does not affect the original Game Boy core, and regular ROMs should still be launched with the standard Game Boy core.",
+  "visibility": "public",
+  "sort_order": 10,
+  "project_url": "https://github.com/Heber-co-uk/Gameboy_MiSTer_Cart",
+  "thumbnail": "assets/thumbnails/cores/mms2_gb_core.png",
+  "resolved_thumbnail": "assets/thumbnails/cores/mms2_gb_core.png",
+  "gallery": [],
+  "backend": {
+    "kind": "downloader",
+    "execution": "builtin",
+    "legacy_handler": "mms2_gb_core",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall"
+    ],
+    "ini": [],
+    "compatibility": {
+      "adapter_id": "mms2_gb_core",
+      "source_refs": {
+        "status_online": "core.extras_mms2_gb_core:get_mms2_gb_core_status",
+        "status_sd": "core.extras_mms2_gb_core:get_mms2_gb_core_status_local",
+        "install_online": "core.extras_mms2_gb_core:install_or_update_mms2_gb_core",
+        "install_sd": "core.extras_mms2_gb_core:install_or_update_mms2_gb_core_local",
+        "uninstall_online": "core.extras_mms2_gb_core:uninstall_mms2_gb_core",
+        "uninstall_sd": "core.extras_mms2_gb_core:uninstall_mms2_gb_core_local"
+      },
+      "notes": "Preserve custom MGL/CFG, legacy migration and soft reboot result. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time.",
+      "execution_scope": "all_operations"
+    },
+    "database": {
+      "id": "MultiDatabases/mms2-gb",
+      "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/mms2-gb/db.json",
+      "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/mms2-gb/db.json",
+      "registration": "existing_or_main",
+      "filter": null,
+      "scope": "named_only",
+      "batch": true
+    },
+    "detection": {
+      "method": "database_markers",
+      "marker_selection": "legacy_top3_any",
+      "require_registration": true,
+      "manual_install": "migrate_update"
+    },
+    "update": {
+      "method": "named_database",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "named_database",
+      "legacy_filter": "!all",
+      "missing_drive_retry": true
+    },
+    "requires": [
+      "install-center.v2",
+      "downloader.v1",
+      "builtin.mms2_gb_core"
+    ],
+    "result": {
+      "install": "soft_reboot",
+      "uninstall": "soft_reboot"
+    }
+  }
+}

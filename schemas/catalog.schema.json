@@ -1,0 +1,47 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "catalog_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "minimum_app_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "categories_file": {
+      "const": "categories.json"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^entries/[a-z_]+/[a-z0-9_]+\\.json$"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "catalog_version",
+    "name",
+    "updated",
+    "minimum_app_version",
+    "categories_file",
+    "items"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

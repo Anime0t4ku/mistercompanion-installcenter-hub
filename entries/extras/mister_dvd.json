@@ -1,0 +1,94 @@
+{
+  "schema_version": 2,
+  "id": "mister_dvd",
+  "category": "extras",
+  "type": "extra",
+  "handler": "mister_dvd",
+  "name": "MiSTer DVD",
+  "author": "owenb321",
+  "date_added": "2026-08-30T00:00:00Z",
+  "description": "MiSTer DVD is an FPGA DVD-Video player core built on MiSTer_MPEG2 and Koen De Vleeschauwer's MPEG2FPGA hardware decoder. DVD video, disc menus, navigation, subtitles, and audio are handled in FPGA fabric rather than by an ARM-side player.",
+  "visibility": "public",
+  "sort_order": 170,
+  "project_url": "https://github.com/owenb321/MiSTer_DVD",
+  "thumbnail": "assets/thumbnails/extras/mister_dvd.png",
+  "resolved_thumbnail": "assets/thumbnails/extras/mister_dvd.png",
+  "gallery": [],
+  "backend": {
+    "kind": "downloader",
+    "execution": "builtin",
+    "legacy_handler": "mister_dvd",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall"
+    ],
+    "ini": [
+      {
+        "file": "/media/fat/MiSTer.ini",
+        "section": "DVD",
+        "values": {
+          "main": "MiSTer_DVDcss"
+        },
+        "write": "upsert",
+        "required": true,
+        "apply_on": [
+          "install",
+          "update",
+          "repair"
+        ],
+        "phase": "after_install",
+        "uninstall": "remove_matching_keys",
+        "legacy_sections": [],
+        "reboot": false
+      }
+    ],
+    "compatibility": {
+      "adapter_id": "mister_dvd",
+      "source_refs": {
+        "status_online": "core.extras_mister_dvd:get_mister_dvd_status",
+        "status_sd": "core.extras_mister_dvd:get_mister_dvd_status_local",
+        "install_online": "core.extras_mister_dvd:install_or_update_mister_dvd",
+        "install_sd": "core.extras_mister_dvd:install_or_update_mister_dvd_local",
+        "uninstall_online": "core.extras_mister_dvd:uninstall_mister_dvd",
+        "uninstall_sd": "core.extras_mister_dvd:uninstall_mister_dvd_local"
+      },
+      "notes": "Preserve INI-only repair, native uninstall and matching INI cleanup; shared DVD configuration must not be overwritten. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time.",
+      "execution_scope": "all_operations"
+    },
+    "database": {
+      "id": "MultiDatabases/mister-dvd",
+      "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/mister-dvd/db.json",
+      "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/mister-dvd/db.json",
+      "registration": "existing_or_main",
+      "filter": null,
+      "scope": "named_only",
+      "batch": true
+    },
+    "detection": {
+      "method": "database_markers",
+      "marker_selection": "legacy_top3_any",
+      "require_registration": true,
+      "manual_install": "migrate_update"
+    },
+    "update": {
+      "method": "named_database",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "named_database",
+      "legacy_filter": "!all",
+      "missing_drive_retry": true
+    },
+    "requires": [
+      "install-center.v2",
+      "downloader.v1",
+      "ini.v1",
+      "builtin.mister_dvd"
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": 2,
+  "id": "mister_emby",
+  "category": "extras",
+  "type": "extra",
+  "handler": "mister_emby",
+  "name": "MiSTerEmby",
+  "author": "freemchr",
+  "date_added": "2026-10-24T00:00:00Z",
+  "description": "MiSTerEmby is an Emby client for MiSTer FPGA. Browse movies, TV, music and music video libraries and play them on a CRT, with transcoding handled by your Emby server. Configure the server address after installation, then sign in using the on-screen PIN at emby.media/pin. Updates are managed by Downloader/update_all.",
+  "visibility": "public",
+  "sort_order": 180,
+  "project_url": "https://github.com/freemchr/MiSTerEmby",
+  "thumbnail": "assets/thumbnails/extras/mister_emby.png",
+  "resolved_thumbnail": "assets/thumbnails/extras/mister_emby.png",
+  "gallery": [],
+  "backend": {
+    "kind": "downloader",
+    "execution": "builtin",
+    "legacy_handler": "mister_emby",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall",
+      "configure_mister_emby"
+    ],
+    "ini": [],
+    "compatibility": {
+      "adapter_id": "mister_emby",
+      "source_refs": {
+        "status_online": "core.extras_mister_emby:get_misteremby_status",
+        "status_sd": "core.extras_mister_emby:get_misteremby_status",
+        "install_online": "core.extras_mister_emby:install_or_update_misteremby",
+        "install_sd": "core.extras_mister_emby:install_or_update_misteremby_local",
+        "uninstall_online": "core.extras_mister_emby:uninstall_misteremby",
+        "uninstall_sd": "core.extras_mister_emby:uninstall_misteremby_local"
+      },
+      "notes": "Existing status and uninstall adapter removes the MiSTerEmby directory and script in addition to the database; preserve server configuration dialog. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time.",
+      "execution_scope": "all_operations"
+    },
+    "database": {
+      "id": "freemchr/misteremby",
+      "url": "https://raw.githubusercontent.com/freemchr/MiSTerEmby/db/db.json",
+      "presence_url": "https://raw.githubusercontent.com/freemchr/MiSTerEmby/db/db.json",
+      "registration": "existing_or_main",
+      "filter": null,
+      "scope": "named_only",
+      "batch": true
+    },
+    "detection": {
+      "method": "database_markers",
+      "marker_selection": "legacy_top3_any",
+      "require_registration": true,
+      "manual_install": "migrate_update"
+    },
+    "update": {
+      "method": "named_database",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "named_database",
+      "legacy_filter": "!all",
+      "missing_drive_retry": true
+    },
+    "requires": [
+      "install-center.v2",
+      "downloader.v1",
+      "builtin.mister_emby"
+    ]
+  }
+}

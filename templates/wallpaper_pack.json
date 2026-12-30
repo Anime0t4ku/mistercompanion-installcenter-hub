@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "id": "example_wallpaper_pack",
+  "category": "wallpaper_packs",
+  "type": "wallpaper_pack",
+  "handler": "declarative",
+  "name": "Example wallpaper_pack",
+  "author": "Project author",
+  "date_added": "2026-12-30T00:00:00Z",
+  "description": "Draft example; replace URLs, names and paths before publishing.",
+  "visibility": "template",
+  "sort_order": 999,
+  "backend": {
+    "kind": "wallpaper_pack",
+    "execution": "declarative",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "requires": [
+      "install-center.v2",
+      "wallpaper_pack.v1"
+    ],
+    "actions": [
+      "install_update",
+      "uninstall",
+      "open_wallpaper_folder"
+    ],
+    "ini": [],
+    "wallpaper": {
+      "database_url": "https://example.invalid/db.json.zip",
+      "raw_base": "https://example.invalid/assets/",
+      "target": "/media/fat/wallpapers",
+      "variants": [],
+      "variant_43_tokens": []
+    },
+    "detection": {
+      "method": "wallpaper_inventory"
+    },
+    "update": {
+      "method": "wallpaper_missing",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "wallpaper_inventory"
+    }
+  }
+}

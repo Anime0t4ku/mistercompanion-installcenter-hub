@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "id": "zaparoo_frontend",
+  "category": "extras",
+  "type": "extra",
+  "handler": "zaparoo_frontend",
+  "name": "Zaparoo Frontend",
+  "author": "Wizzo",
+  "date_added": "2026-06-23T00:00:00Z",
+  "description": "Zaparoo Frontend is a MiSTer frontend that provides a controller-friendly interface for browsing and launching your games, media, and other MiSTer content, with artwork support.\n\nMake sure you are using the latest version of Zaparoo before installing or updating Zaparoo Frontend.",
+  "visibility": "public",
+  "sort_order": 30,
+  "project_url": "https://github.com/ZaparooProject/zaparoo-frontend",
+  "thumbnail": "assets/thumbnails/extras/zaparoo_frontend.png",
+  "resolved_thumbnail": "assets/thumbnails/extras/zaparoo_frontend.png",
+  "gallery": [],
+  "backend": {
+    "kind": "custom",
+    "execution": "builtin",
+    "legacy_handler": "zaparoo_frontend",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "actions": [
+      "install_update",
+      "enable_zaparoo_frontend",
+      "disable_zaparoo_frontend"
+    ],
+    "ini": [
+      {
+        "file": "/media/fat/MiSTer.ini",
+        "section": "MiSTer",
+        "values": {
+          "main": "zaparoo/MiSTer_Zaparoo"
+        },
+        "write": "upsert",
+        "required": false,
+        "apply_on": [
+          "install",
+          "update"
+        ],
+        "phase": "before_install",
+        "uninstall": "remove_matching_keys",
+        "legacy_sections": [],
+        "reboot": false
+      }
+    ],
+    "compatibility": {
+      "adapter_id": "zaparoo_frontend",
+      "source_refs": {
+        "status_online": "core.extras_zaparoo_launcher:get_zaparoo_launcher_status",
+        "status_sd": "core.extras_zaparoo_launcher:get_zaparoo_launcher_status_local",
+        "install_online": "core.extras_zaparoo_launcher:install_or_update_zaparoo_launcher",
+        "install_sd": "core.extras_zaparoo_launcher:install_or_update_zaparoo_launcher_local",
+        "uninstall_online": "core.extras_zaparoo_launcher:uninstall_zaparoo_launcher",
+        "uninstall_sd": "core.extras_zaparoo_launcher:uninstall_zaparoo_launcher_local"
+      },
+      "notes": "Enable/disable only; no separate uninstall button or update check. Shares Zaparoo database. Keep alternate launcher migration and main menu INI cleanup in the existing adapter. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time.",
+      "execution_scope": "all_operations"
+    },
+    "database": {
+      "id": "ZaparooProject/Zaparoo_MiSTer",
+      "url": "https://raw.githubusercontent.com/ZaparooProject/Zaparoo_MiSTer/db/db.json.zip",
+      "presence_url": "https://raw.githubusercontent.com/ZaparooProject/Zaparoo_MiSTer/db/db.json.zip",
+      "registration": "existing_or_main",
+      "filter": null,
+      "scope": "named_only",
+      "batch": true,
+      "shared_with": "zaparoo"
+    },
+    "detection": {
+      "method": "builtin"
+    },
+    "update": {
+      "method": "none",
+      "enabled": false
+    },
+    "uninstall": {
+      "method": "builtin"
+    },
+    "requires": [
+      "install-center.v2",
+      "custom.v1",
+      "ini.v1",
+      "builtin.zaparoo_frontend"
+    ]
+  }
+}

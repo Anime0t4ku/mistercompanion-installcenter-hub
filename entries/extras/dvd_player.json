@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "id": "dvd_player",
+  "category": "extras",
+  "type": "extra",
+  "handler": "dvd_player",
+  "name": "DVD-Player",
+  "author": "joedaniels198512-gif",
+  "date_added": "2026-09-01T00:00:00Z",
+  "description": "DVD-Player is a hybrid DVD-Video core for MiSTer and SuperStation One, combining an FPGA companion core with ARM-side DVD playback and navigation software. It supports physical DVDs and DVD-Video ISOs, authored menus, PAL and NTSC, subtitles, audio-track switching, and HDMI or CRT output.",
+  "visibility": "public",
+  "sort_order": 180,
+  "project_url": "https://github.com/joedaniels198512-gif/dvd-core",
+  "thumbnail": "assets/thumbnails/extras/dvd_player.png",
+  "resolved_thumbnail": "assets/thumbnails/extras/dvd_player.png",
+  "gallery": [],
+  "backend": {
+    "kind": "downloader",
+    "execution": "builtin",
+    "legacy_handler": "dvd_player",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall",
+      "upload_dvd_player_libdvdcss"
+    ],
+    "ini": [
+      {
+        "file": "/media/fat/MiSTer.ini",
+        "section": "DVD-Player",
+        "values": {
+          "main": "MiSTer_DVD"
+        },
+        "write": "upsert",
+        "required": true,
+        "apply_on": [
+          "install",
+          "update",
+          "repair"
+        ],
+        "phase": "after_install",
+        "uninstall": "remove_matching_keys",
+        "legacy_sections": [],
+        "reboot": false
+      }
+    ],
+    "compatibility": {
+      "adapter_id": "dvd_player",
+      "source_refs": {
+        "status_online": "core.extras_dvd_player:get_dvd_player_status",
+        "status_sd": "core.extras_dvd_player:get_dvd_player_status_local",
+        "install_online": "core.extras_dvd_player:install_or_update_dvd_player",
+        "install_sd": "core.extras_dvd_player:install_or_update_dvd_player_local",
+        "uninstall_online": "core.extras_dvd_player:uninstall_dvd_player",
+        "uninstall_sd": "core.extras_dvd_player:uninstall_dvd_player_local"
+      },
+      "notes": "Preserve libdvdcss upload and cleanup, INI-only repair and current reboot/result behaviour. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time.",
+      "execution_scope": "all_operations"
+    },
+    "database": {
+      "id": "MultiDatabases/dvd-player",
+      "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/dvd-player/db.json",
+      "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/dvd-player/db.json",
+      "registration": "existing_or_main",
+      "filter": null,
+      "scope": "named_only",
+      "batch": true
+    },
+    "detection": {
+      "method": "database_markers",
+      "marker_selection": "legacy_top3_any",
+      "require_registration": true,
+      "manual_install": "migrate_update"
+    },
+    "update": {
+      "method": "named_database",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "named_database",
+      "legacy_filter": "!all",
+      "missing_drive_retry": true
+    },
+    "requires": [
+      "install-center.v2",
+      "downloader.v1",
+      "ini.v1",
+      "builtin.dvd_player"
+    ]
+  }
+}

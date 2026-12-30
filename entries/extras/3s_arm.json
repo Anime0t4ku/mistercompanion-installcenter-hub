@@ -1,0 +1,102 @@
+{
+  "schema_version": 2,
+  "id": "3s_arm",
+  "category": "extras",
+  "type": "extra",
+  "handler": "3s_arm",
+  "name": "3S-ARM",
+  "author": "kimchiman52",
+  "date_added": "2026-06-23T00:00:00Z",
+  "description": "3S-ARM brings Street Fighter III: 3rd Strike support to MiSTer through the 3S-ARM core and its required game resources.",
+  "visibility": "public",
+  "sort_order": 10,
+  "project_url": "https://github.com/kimchiman52/3s-mister-arm",
+  "thumbnail": "assets/thumbnails/extras/3s_arm.png",
+  "resolved_thumbnail": "assets/thumbnails/extras/3s_arm.png",
+  "gallery": [],
+  "backend": {
+    "kind": "downloader",
+    "execution": "builtin",
+    "legacy_handler": "3s_arm",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall",
+      "upload_sf33rd_afs"
+    ],
+    "ini": [
+      {
+        "file": "/media/fat/MiSTer.ini",
+        "section": "3S-ARM",
+        "values": {
+          "main": "MiSTer_3S-ARM"
+        },
+        "write": "upsert",
+        "required": true,
+        "apply_on": [
+          "install",
+          "update",
+          "repair"
+        ],
+        "phase": "before_install",
+        "uninstall": "remove_matching_keys",
+        "legacy_sections": [
+          {
+            "section": "3SX",
+            "values": {
+              "main": "MiSTer_3SX"
+            }
+          }
+        ],
+        "reboot": false
+      }
+    ],
+    "compatibility": {
+      "adapter_id": "3s_arm",
+      "source_refs": {
+        "status_online": "core.extras_3s_arm:get_3sx_status",
+        "status_sd": "core.extras_3s_arm:get_3sx_status_local",
+        "install_online": "core.extras_3s_arm:install_or_update_3sx",
+        "install_sd": "core.extras_3s_arm:install_or_update_3sx_local",
+        "uninstall_online": "core.extras_3s_arm:uninstall_3sx",
+        "uninstall_sd": "core.extras_3s_arm:uninstall_3sx_local"
+      },
+      "notes": "Preserve 3SX alias, manual/legacy migration, SF33RD.AFS and old launcher migration; INI-only repair and executable flags. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time.",
+      "execution_scope": "all_operations"
+    },
+    "database": {
+      "id": "MultiDatabases/3s-arm",
+      "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/3s-arm/db.json",
+      "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/3s-arm/db.json",
+      "registration": "existing_or_main",
+      "filter": null,
+      "scope": "named_only",
+      "batch": true
+    },
+    "detection": {
+      "method": "database_markers",
+      "marker_selection": "legacy_top3_any",
+      "require_registration": true,
+      "manual_install": "migrate_update"
+    },
+    "update": {
+      "method": "named_database",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "named_database",
+      "legacy_filter": "!all",
+      "missing_drive_retry": true
+    },
+    "requires": [
+      "install-center.v2",
+      "downloader.v1",
+      "ini.v1",
+      "builtin.3s_arm"
+    ]
+  }
+}

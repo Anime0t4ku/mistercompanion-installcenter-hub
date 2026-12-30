@@ -1,0 +1,1213 @@
+{
+  "source_catalog_commit": "57a57c1ea0148398e278dbc168764e923b3e9c13",
+  "desktop_baseline": "v9.0.0 development r5 (v8.13.0 Install Center)",
+  "items": {
+    "mms2_gb_core": {
+      "original_handler": "mms2_gb_core",
+      "kind": "downloader",
+      "execution": "builtin",
+      "source_refs": {
+        "status_online": "core.extras_mms2_gb_core:get_mms2_gb_core_status",
+        "status_sd": "core.extras_mms2_gb_core:get_mms2_gb_core_status_local",
+        "install_online": "core.extras_mms2_gb_core:install_or_update_mms2_gb_core",
+        "install_sd": "core.extras_mms2_gb_core:install_or_update_mms2_gb_core_local",
+        "uninstall_online": "core.extras_mms2_gb_core:uninstall_mms2_gb_core",
+        "uninstall_sd": "core.extras_mms2_gb_core:uninstall_mms2_gb_core_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall"
+      ],
+      "ini": [],
+      "database": {
+        "id": "MultiDatabases/mms2-gb",
+        "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/mms2-gb/db.json",
+        "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/mms2-gb/db.json",
+        "registration": "existing_or_main",
+        "filter": null,
+        "scope": "named_only",
+        "batch": true
+      },
+      "notes": "Preserve custom MGL/CFG, legacy migration and soft reboot result. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time."
+    },
+    "paprium_megadrive": {
+      "original_handler": "paprium_megadrive",
+      "kind": "downloader",
+      "execution": "builtin",
+      "source_refs": {
+        "status_online": "core.extras_paprium_megadrive:get_paprium_megadrive_status",
+        "status_sd": "core.extras_paprium_megadrive:get_paprium_megadrive_status_local",
+        "install_online": "core.extras_paprium_megadrive:install_or_update_paprium_megadrive",
+        "install_sd": "core.extras_paprium_megadrive:install_or_update_paprium_megadrive_local",
+        "uninstall_online": "core.extras_paprium_megadrive:uninstall_paprium_megadrive",
+        "uninstall_sd": "core.extras_paprium_megadrive:uninstall_paprium_megadrive_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall",
+        "open_paprium_game_folder"
+      ],
+      "ini": [],
+      "database": {
+        "id": "MultiDatabases/paprium",
+        "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/paprium/db.json",
+        "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/paprium/db.json",
+        "registration": "existing_or_main",
+        "filter": null,
+        "scope": "named_only",
+        "batch": true
+      },
+      "notes": "Preserve manual migration, game folder and soft reboot requirement. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time."
+    },
+    "megavgmdrive": {
+      "original_handler": "megavgmdrive",
+      "kind": "downloader",
+      "execution": "builtin",
+      "source_refs": {
+        "status_online": "core.extras_megavgmdrive:get_megavgmdrive_status",
+        "status_sd": "core.extras_megavgmdrive:get_megavgmdrive_status_local",
+        "install_online": "core.extras_megavgmdrive:install_or_update_megavgmdrive",
+        "install_sd": "core.extras_megavgmdrive:install_or_update_megavgmdrive_local",
+        "uninstall_online": "core.extras_megavgmdrive:uninstall_megavgmdrive",
+        "uninstall_sd": "core.extras_megavgmdrive:uninstall_megavgmdrive_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall",
+        "open_megavgmdrive_game_folder"
+      ],
+      "ini": [],
+      "database": {
+        "id": "MultiDatabases/megavgmdrive",
+        "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/megavgmdrive/db.json",
+        "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/megavgmdrive/db.json",
+        "registration": "existing_or_main",
+        "filter": null,
+        "scope": "named_only",
+        "batch": true
+      },
+      "notes": "Preserve legacy migration, game folder, cleanup of old release markers and soft reboot result. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time."
+    },
+    "physical_disc_cores": {
+      "original_handler": "physical_disc_cores",
+      "kind": "downloader",
+      "execution": "builtin",
+      "source_refs": {
+        "status_online": "core.extras_physical_disc:get_physical_disc_status",
+        "status_sd": "core.extras_physical_disc:get_physical_disc_status_local",
+        "install_online": "core.extras_physical_disc:install_or_update_physical_disc",
+        "install_sd": "core.extras_physical_disc:install_or_update_physical_disc_local",
+        "uninstall_online": "core.extras_physical_disc:uninstall_physical_disc",
+        "uninstall_sd": "core.extras_physical_disc:uninstall_physical_disc_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall",
+        "toggle_physical_disc_auto_detection",
+        "manage_physical_disc_overrides"
+      ],
+      "ini": [
+        {
+          "file": "/media/fat/MiSTer.ini",
+          "section": "A0CD-*",
+          "values": {
+            "main": "MiSTer_Physical-CD"
+          },
+          "write": "upsert",
+          "required": true,
+          "apply_on": [
+            "install",
+            "update",
+            "repair"
+          ],
+          "phase": "before_install",
+          "uninstall": "remove_matching_section",
+          "legacy_sections": [
+            {
+              "section": "CD-*",
+              "values": {
+                "main": "MiSTer_Physical-CD"
+              }
+            }
+          ],
+          "reboot": true
+        }
+      ],
+      "database": {
+        "id": "MultiDatabases/physical-disc",
+        "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/physical-disc/db.json",
+        "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/physical-disc/db.json",
+        "registration": "existing_or_main",
+        "filter": null,
+        "scope": "named_only",
+        "batch": true
+      },
+      "notes": "Preserve [CD-*] migration, [A0CD-*] repair, auto disc detection, overrides, executable flags and soft reboot result. Legacy cleanup removes both named sections; adapter retains existing semantics. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time."
+    },
+    "retroachievement_cores": {
+      "original_handler": "retroachievement_cores",
+      "kind": "downloader",
+      "execution": "builtin",
+      "source_refs": {
+        "status_online": "core.extras_ra_cores:get_ra_cores_status",
+        "status_sd": "core.extras_ra_cores:get_ra_cores_status_local",
+        "install_online": "core.extras_ra_cores:install_or_update_ra_cores",
+        "install_sd": "core.extras_ra_cores:install_or_update_ra_cores_local",
+        "uninstall_online": "core.extras_ra_cores:uninstall_ra_cores",
+        "uninstall_sd": "core.extras_ra_cores:uninstall_ra_cores_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall",
+        "edit_ra_cores_config"
+      ],
+      "ini": [
+        {
+          "file": "/media/fat/MiSTer.ini",
+          "section": "RA_*",
+          "values": {
+            "main": "MiSTer_RA"
+          },
+          "write": "upsert",
+          "required": true,
+          "apply_on": [
+            "install",
+            "update",
+            "repair"
+          ],
+          "phase": "before_install",
+          "uninstall": "remove_matching_keys",
+          "legacy_sections": [],
+          "reboot": false
+        }
+      ],
+      "database": {
+        "id": "theypsilon/RetroAchievementsDB_MiSTer",
+        "url": "https://raw.githubusercontent.com/theypsilon/RetroAchievementsDB_MiSTer/db/db.json.zip",
+        "presence_url": "https://raw.githubusercontent.com/theypsilon/RetroAchievementsDB_MiSTer/db/db.json.zip",
+        "registration": "existing_or_main",
+        "filter": null,
+        "scope": "named_only",
+        "batch": true
+      },
+      "notes": "Preserve old core directory migration, default cfg, RA INI setup, config dialog and installed-file detection. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time."
+    },
+    "3s_arm": {
+      "original_handler": "3s_arm",
+      "kind": "downloader",
+      "execution": "builtin",
+      "source_refs": {
+        "status_online": "core.extras_3s_arm:get_3sx_status",
+        "status_sd": "core.extras_3s_arm:get_3sx_status_local",
+        "install_online": "core.extras_3s_arm:install_or_update_3sx",
+        "install_sd": "core.extras_3s_arm:install_or_update_3sx_local",
+        "uninstall_online": "core.extras_3s_arm:uninstall_3sx",
+        "uninstall_sd": "core.extras_3s_arm:uninstall_3sx_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall",
+        "upload_sf33rd_afs"
+      ],
+      "ini": [
+        {
+          "file": "/media/fat/MiSTer.ini",
+          "section": "3S-ARM",
+          "values": {
+            "main": "MiSTer_3S-ARM"
+          },
+          "write": "upsert",
+          "required": true,
+          "apply_on": [
+            "install",
+            "update",
+            "repair"
+          ],
+          "phase": "before_install",
+          "uninstall": "remove_matching_keys",
+          "legacy_sections": [
+            {
+              "section": "3SX",
+              "values": {
+                "main": "MiSTer_3SX"
+              }
+            }
+          ],
+          "reboot": false
+        }
+      ],
+      "database": {
+        "id": "MultiDatabases/3s-arm",
+        "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/3s-arm/db.json",
+        "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/3s-arm/db.json",
+        "registration": "existing_or_main",
+        "filter": null,
+        "scope": "named_only",
+        "batch": true
+      },
+      "notes": "Preserve 3SX alias, manual/legacy migration, SF33RD.AFS and old launcher migration; INI-only repair and executable flags. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time."
+    },
+    "sonic_mania_mister": {
+      "original_handler": "sonic_mania_mister",
+      "kind": "downloader",
+      "execution": "builtin",
+      "source_refs": {
+        "status_online": "core.extras_sonic_mania:get_sonic_mania_status",
+        "status_sd": "core.extras_sonic_mania:get_sonic_mania_status_local",
+        "install_online": "core.extras_sonic_mania:install_or_update_sonic_mania",
+        "install_sd": "core.extras_sonic_mania:install_or_update_sonic_mania_local",
+        "uninstall_online": "core.extras_sonic_mania:uninstall_sonic_mania",
+        "uninstall_sd": "core.extras_sonic_mania:uninstall_sonic_mania_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall",
+        "upload_sonic_mania_data_rsdk"
+      ],
+      "ini": [
+        {
+          "file": "/media/fat/MiSTer.ini",
+          "section": "Sonic Mania",
+          "values": {
+            "main": "MiSTer_SonicMania"
+          },
+          "write": "upsert",
+          "required": true,
+          "apply_on": [
+            "install",
+            "update",
+            "repair"
+          ],
+          "phase": "before_install",
+          "uninstall": "remove_matching_keys",
+          "legacy_sections": [],
+          "reboot": false
+        },
+        {
+          "file": "/media/fat/MiSTer.ini",
+          "section": "Sonic Mania (4:3)",
+          "values": {
+            "main": "MiSTer_SonicMania"
+          },
+          "write": "upsert",
+          "required": true,
+          "apply_on": [
+            "install",
+            "update",
+            "repair"
+          ],
+          "phase": "before_install",
+          "uninstall": "remove_matching_keys",
+          "legacy_sections": [],
+          "reboot": false
+        }
+      ],
+      "database": {
+        "id": "MultiDatabases/sonic-mania",
+        "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/sonic-mania/db.json",
+        "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/sonic-mania/db.json",
+        "registration": "existing_or_main",
+        "filter": null,
+        "scope": "named_only",
+        "batch": true
+      },
+      "notes": "Preserve legacy install migration, Data.rsdk, executable permissions and version-marker cleanup. INI-only repair before any Downloader run. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time."
+    },
+    "mister_quake": {
+      "original_handler": "mister_quake",
+      "kind": "downloader",
+      "execution": "builtin",
+      "source_refs": {
+        "status_online": "core.extras_mister_quake:get_mister_quake_status",
+        "status_sd": "core.extras_mister_quake:get_mister_quake_status_local",
+        "install_online": "core.extras_mister_quake:install_or_update_mister_quake",
+        "install_sd": "core.extras_mister_quake:install_or_update_mister_quake_local",
+        "uninstall_online": "core.extras_mister_quake:uninstall_mister_quake",
+        "uninstall_sd": "core.extras_mister_quake:uninstall_mister_quake_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall",
+        "upload_mister_quake_paks"
+      ],
+      "ini": [
+        {
+          "file": "/media/fat/MiSTer.ini",
+          "section": "Quake",
+          "values": {
+            "main": "MiSTer_Quake",
+            "vga_scaler": "0"
+          },
+          "write": "upsert",
+          "required": true,
+          "apply_on": [
+            "install",
+            "update",
+            "repair"
+          ],
+          "phase": "before_install",
+          "uninstall": "remove_matching_keys",
+          "legacy_sections": [],
+          "reboot": false
+        },
+        {
+          "file": "/media/fat/MiSTer.ini",
+          "section": "MiSTer_Quake",
+          "values": {
+            "main": "MiSTer_Quake",
+            "vga_scaler": "0"
+          },
+          "write": "upsert",
+          "required": true,
+          "apply_on": [
+            "install",
+            "update",
+            "repair"
+          ],
+          "phase": "before_install",
+          "uninstall": "remove_matching_keys",
+          "legacy_sections": [],
+          "reboot": false
+        }
+      ],
+      "database": {
+        "id": "MultiDatabases/mister-quake",
+        "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/mister-quake/db.json",
+        "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/mister-quake/db.json",
+        "registration": "existing_or_main",
+        "filter": null,
+        "scope": "named_only",
+        "batch": true
+      },
+      "notes": "Preserve manual migration, imported PAKs, executable permissions, and old version-marker cleanup; INI-only repair. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time."
+    },
+    "mister_duke3d": {
+      "original_handler": "mister_duke3d",
+      "kind": "downloader",
+      "execution": "builtin",
+      "source_refs": {
+        "status_online": "core.extras_mister_duke3d:get_mister_duke3d_status",
+        "status_sd": "core.extras_mister_duke3d:get_mister_duke3d_status_local",
+        "install_online": "core.extras_mister_duke3d:install_or_update_mister_duke3d",
+        "install_sd": "core.extras_mister_duke3d:install_or_update_mister_duke3d_local",
+        "uninstall_online": "core.extras_mister_duke3d:uninstall_mister_duke3d",
+        "uninstall_sd": "core.extras_mister_duke3d:uninstall_mister_duke3d_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall",
+        "upload_mister_duke3d_grp"
+      ],
+      "ini": [
+        {
+          "file": "/media/fat/MiSTer.ini",
+          "section": "DUKE3D",
+          "values": {
+            "main": "Mister_duke3d",
+            "vga_scaler": "0"
+          },
+          "write": "upsert",
+          "required": true,
+          "apply_on": [
+            "install",
+            "update",
+            "repair"
+          ],
+          "phase": "before_install",
+          "uninstall": "remove_matching_keys",
+          "legacy_sections": [],
+          "reboot": false
+        },
+        {
+          "file": "/media/fat/MiSTer.ini",
+          "section": "Mister_duke3d",
+          "values": {
+            "main": "Mister_duke3d",
+            "vga_scaler": "0"
+          },
+          "write": "upsert",
+          "required": true,
+          "apply_on": [
+            "install",
+            "update",
+            "repair"
+          ],
+          "phase": "before_install",
+          "uninstall": "remove_matching_keys",
+          "legacy_sections": [],
+          "reboot": false
+        }
+      ],
+      "database": {
+        "id": "MultiDatabases/duke3d",
+        "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/duke3d/db.json",
+        "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/duke3d/db.json",
+        "registration": "existing_or_main",
+        "filter": null,
+        "scope": "named_only",
+        "batch": true
+      },
+      "notes": "Preserve manual migration, DUKE3D.GRP, executable permissions, version-marker cleanup; INI-only repair. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time."
+    },
+    "zaparoo_frontend": {
+      "original_handler": "zaparoo_frontend",
+      "kind": "custom",
+      "execution": "builtin",
+      "source_refs": {
+        "status_online": "core.extras_zaparoo_launcher:get_zaparoo_launcher_status",
+        "status_sd": "core.extras_zaparoo_launcher:get_zaparoo_launcher_status_local",
+        "install_online": "core.extras_zaparoo_launcher:install_or_update_zaparoo_launcher",
+        "install_sd": "core.extras_zaparoo_launcher:install_or_update_zaparoo_launcher_local",
+        "uninstall_online": "core.extras_zaparoo_launcher:uninstall_zaparoo_launcher",
+        "uninstall_sd": "core.extras_zaparoo_launcher:uninstall_zaparoo_launcher_local"
+      },
+      "actions": [
+        "install_update",
+        "enable_zaparoo_frontend",
+        "disable_zaparoo_frontend"
+      ],
+      "ini": [
+        {
+          "file": "/media/fat/MiSTer.ini",
+          "section": "MiSTer",
+          "values": {
+            "main": "zaparoo/MiSTer_Zaparoo"
+          },
+          "write": "upsert",
+          "required": false,
+          "apply_on": [
+            "install",
+            "update"
+          ],
+          "phase": "before_install",
+          "uninstall": "remove_matching_keys",
+          "legacy_sections": [],
+          "reboot": false
+        }
+      ],
+      "database": {
+        "id": "ZaparooProject/Zaparoo_MiSTer",
+        "url": "https://raw.githubusercontent.com/ZaparooProject/Zaparoo_MiSTer/db/db.json.zip",
+        "presence_url": "https://raw.githubusercontent.com/ZaparooProject/Zaparoo_MiSTer/db/db.json.zip",
+        "registration": "existing_or_main",
+        "filter": null,
+        "scope": "named_only",
+        "batch": true,
+        "shared_with": "zaparoo"
+      },
+      "notes": "Enable/disable only; no separate uninstall button or update check. Shares Zaparoo database. Keep alternate launcher migration and main menu INI cleanup in the existing adapter. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time."
+    },
+    "dreamster": {
+      "original_handler": "dreamster",
+      "kind": "downloader",
+      "execution": "builtin",
+      "source_refs": {
+        "status_online": "core.extras_dreamster:get_dreamster_status",
+        "status_sd": "core.extras_dreamster:get_dreamster_status_local",
+        "install_online": "core.extras_dreamster:install_or_update_dreamster",
+        "install_sd": "core.extras_dreamster:install_or_update_dreamster_local",
+        "uninstall_online": "core.extras_dreamster:uninstall_dreamster",
+        "uninstall_sd": "core.extras_dreamster:uninstall_dreamster_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall",
+        "upload_dreamster_bios"
+      ],
+      "ini": [],
+      "database": {
+        "id": "MultiDatabases/dreamster",
+        "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/dreamster/db.json",
+        "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/dreamster/db.json",
+        "registration": "existing_or_main",
+        "filter": null,
+        "scope": "named_only",
+        "batch": true
+      },
+      "notes": "Preserve existing BIOS, manual migration and post-install runtime/launcher preparation. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time."
+    },
+    "solarus": {
+      "original_handler": "solarus",
+      "kind": "downloader",
+      "execution": "declarative",
+      "source_refs": {
+        "status_online": "core.extras_solarus:get_solarus_status",
+        "status_sd": "core.extras_solarus:get_solarus_status_local",
+        "install_online": "core.extras_solarus:install_or_update_solarus",
+        "install_sd": "core.extras_solarus:install_or_update_solarus_local",
+        "uninstall_online": "core.extras_solarus:uninstall_solarus",
+        "uninstall_sd": "core.extras_solarus:uninstall_solarus_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall"
+      ],
+      "ini": [],
+      "database": {
+        "id": "MultiDatabases/solarus",
+        "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/solarus/db.json",
+        "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/solarus/db.json",
+        "registration": "existing_or_main",
+        "filter": null,
+        "scope": "named_only",
+        "batch": true
+      },
+      "notes": "Preserve existing named inspection fallback and registration state; generic marker path first, legacy fallback when unrecognized."
+    },
+    "mister_dvd": {
+      "original_handler": "mister_dvd",
+      "kind": "downloader",
+      "execution": "builtin",
+      "source_refs": {
+        "status_online": "core.extras_mister_dvd:get_mister_dvd_status",
+        "status_sd": "core.extras_mister_dvd:get_mister_dvd_status_local",
+        "install_online": "core.extras_mister_dvd:install_or_update_mister_dvd",
+        "install_sd": "core.extras_mister_dvd:install_or_update_mister_dvd_local",
+        "uninstall_online": "core.extras_mister_dvd:uninstall_mister_dvd",
+        "uninstall_sd": "core.extras_mister_dvd:uninstall_mister_dvd_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall"
+      ],
+      "ini": [
+        {
+          "file": "/media/fat/MiSTer.ini",
+          "section": "DVD",
+          "values": {
+            "main": "MiSTer_DVDcss"
+          },
+          "write": "upsert",
+          "required": true,
+          "apply_on": [
+            "install",
+            "update",
+            "repair"
+          ],
+          "phase": "after_install",
+          "uninstall": "remove_matching_keys",
+          "legacy_sections": [],
+          "reboot": false
+        }
+      ],
+      "database": {
+        "id": "MultiDatabases/mister-dvd",
+        "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/mister-dvd/db.json",
+        "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/mister-dvd/db.json",
+        "registration": "existing_or_main",
+        "filter": null,
+        "scope": "named_only",
+        "batch": true
+      },
+      "notes": "Preserve INI-only repair, native uninstall and matching INI cleanup; shared DVD configuration must not be overwritten. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time."
+    },
+    "dvd_player": {
+      "original_handler": "dvd_player",
+      "kind": "downloader",
+      "execution": "builtin",
+      "source_refs": {
+        "status_online": "core.extras_dvd_player:get_dvd_player_status",
+        "status_sd": "core.extras_dvd_player:get_dvd_player_status_local",
+        "install_online": "core.extras_dvd_player:install_or_update_dvd_player",
+        "install_sd": "core.extras_dvd_player:install_or_update_dvd_player_local",
+        "uninstall_online": "core.extras_dvd_player:uninstall_dvd_player",
+        "uninstall_sd": "core.extras_dvd_player:uninstall_dvd_player_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall",
+        "upload_dvd_player_libdvdcss"
+      ],
+      "ini": [
+        {
+          "file": "/media/fat/MiSTer.ini",
+          "section": "DVD-Player",
+          "values": {
+            "main": "MiSTer_DVD"
+          },
+          "write": "upsert",
+          "required": true,
+          "apply_on": [
+            "install",
+            "update",
+            "repair"
+          ],
+          "phase": "after_install",
+          "uninstall": "remove_matching_keys",
+          "legacy_sections": [],
+          "reboot": false
+        }
+      ],
+      "database": {
+        "id": "MultiDatabases/dvd-player",
+        "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/dvd-player/db.json",
+        "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/dvd-player/db.json",
+        "registration": "existing_or_main",
+        "filter": null,
+        "scope": "named_only",
+        "batch": true
+      },
+      "notes": "Preserve libdvdcss upload and cleanup, INI-only repair and current reboot/result behaviour. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time."
+    },
+    "mister_emby": {
+      "original_handler": "mister_emby",
+      "kind": "downloader",
+      "execution": "builtin",
+      "source_refs": {
+        "status_online": "core.extras_mister_emby:get_misteremby_status",
+        "status_sd": "core.extras_mister_emby:get_misteremby_status",
+        "install_online": "core.extras_mister_emby:install_or_update_misteremby",
+        "install_sd": "core.extras_mister_emby:install_or_update_misteremby_local",
+        "uninstall_online": "core.extras_mister_emby:uninstall_misteremby",
+        "uninstall_sd": "core.extras_mister_emby:uninstall_misteremby_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall",
+        "configure_mister_emby"
+      ],
+      "ini": [],
+      "database": {
+        "id": "freemchr/misteremby",
+        "url": "https://raw.githubusercontent.com/freemchr/MiSTerEmby/db/db.json",
+        "presence_url": "https://raw.githubusercontent.com/freemchr/MiSTerEmby/db/db.json",
+        "registration": "existing_or_main",
+        "filter": null,
+        "scope": "named_only",
+        "batch": true
+      },
+      "notes": "Existing status and uninstall adapter removes the MiSTerEmby directory and script in addition to the database; preserve server configuration dialog. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time."
+    },
+    "misterzine_frontend": {
+      "original_handler": "misterzine_frontend",
+      "kind": "downloader",
+      "execution": "builtin",
+      "source_refs": {
+        "status_online": "core.extras_misterzine_frontend:get_misterzine_frontend_status",
+        "status_sd": "core.extras_misterzine_frontend:get_misterzine_frontend_status_local",
+        "install_online": "core.extras_misterzine_frontend:install_or_update_misterzine_frontend",
+        "install_sd": "core.extras_misterzine_frontend:install_or_update_misterzine_frontend_local",
+        "uninstall_online": "core.extras_misterzine_frontend:uninstall_misterzine_frontend",
+        "uninstall_sd": "core.extras_misterzine_frontend:uninstall_misterzine_frontend_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall"
+      ],
+      "ini": [],
+      "database": {
+        "id": "misterzine",
+        "url": "https://github.com/matijaerceg/misterzine-on-device/releases/latest/download/misterzine.json.zip",
+        "presence_url": "https://github.com/matijaerceg/misterzine-on-device/releases/latest/download/misterzine.json.zip",
+        "registration": "existing_or_main",
+        "filter": "",
+        "scope": "named_only",
+        "batch": false
+      },
+      "notes": "Preserve explicit empty filter, menu MGL/startup handling and existing setup/cleanup helpers; do not introduce a new UI action. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time."
+    },
+    "8bit_table_tennis": {
+      "original_handler": "rom_install",
+      "kind": "rom",
+      "execution": "declarative",
+      "source_refs": {
+        "status": "core.install_center:check_rom_status",
+        "install": "core.install_center:install_rom_item",
+        "uninstall": "core.install_center:uninstall_rom_item"
+      },
+      "actions": [
+        "choose_install_folder",
+        "install_update",
+        "uninstall"
+      ],
+      "ini": [],
+      "database": null,
+      "notes": "Reuse current scoped operation and status semantics until equivalence is tested."
+    },
+    "update_all": {
+      "original_handler": "update_all",
+      "kind": "script",
+      "execution": "builtin",
+      "source_refs": {
+        "install_online": "core.scripts_actions:install_update_all",
+        "install_sd": "core.scripts_actions:install_update_all_local",
+        "uninstall_online": "core.scripts_actions:uninstall_update_all",
+        "uninstall_sd": "core.scripts_actions:uninstall_update_all_local"
+      },
+      "actions": [
+        "install_update",
+        "uninstall",
+        "configure_update_all",
+        "run_update_all"
+      ],
+      "ini": [],
+      "database": null,
+      "notes": "Preserve release asset selection, configuration bootstrap and explicit Run / Run Offline. Only this entry can run full Update All. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time."
+    },
+    "zaparoo": {
+      "original_handler": "zaparoo",
+      "kind": "downloader",
+      "execution": "builtin",
+      "source_refs": {
+        "install_online": "core.scripts_actions:install_zaparoo",
+        "install_sd": "core.scripts_actions:install_zaparoo_local",
+        "uninstall_online": "core.scripts_actions:uninstall_zaparoo",
+        "uninstall_sd": "core.scripts_actions:uninstall_zaparoo_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall",
+        "enable_zaparoo_service",
+        "open_zaparoo_web_interface"
+      ],
+      "ini": [],
+      "database": {
+        "id": "ZaparooProject/Zaparoo_MiSTer",
+        "url": "https://raw.githubusercontent.com/ZaparooProject/Zaparoo_MiSTer/db/db.json.zip",
+        "presence_url": "https://raw.githubusercontent.com/ZaparooProject/Zaparoo_MiSTer/db/db.json.zip",
+        "registration": "existing_or_main",
+        "filter": null,
+        "scope": "named_only",
+        "batch": true
+      },
+      "notes": "Preserve service/startup state, frontend removal, version checking and named database behaviour; shared database with Zaparoo Frontend. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time."
+    },
+    "migrate_sd": {
+      "original_handler": "migrate_sd",
+      "kind": "script",
+      "execution": "declarative",
+      "source_refs": {
+        "install_online": "core.scripts_actions:install_migrate_sd",
+        "install_sd": "core.scripts_actions:install_migrate_sd_local",
+        "uninstall_online": "core.scripts_actions:uninstall_migrate_sd",
+        "uninstall_sd": "core.scripts_actions:uninstall_migrate_sd_local"
+      },
+      "actions": [
+        "install_update",
+        "uninstall"
+      ],
+      "ini": [],
+      "database": null,
+      "notes": "Reuse current scoped operation and status semantics until equivalence is tested."
+    },
+    "cifs_mount": {
+      "original_handler": "cifs_mount",
+      "kind": "script",
+      "execution": "builtin",
+      "source_refs": {
+        "install_online": "core.scripts_actions:install_cifs_mount",
+        "install_sd": "core.scripts_actions:install_cifs_mount_local",
+        "uninstall_online": "core.scripts_actions:uninstall_cifs_mount",
+        "uninstall_sd": "core.scripts_actions:uninstall_cifs_mount_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall",
+        "migrate_cifs_configuration",
+        "configure_cifs",
+        "run_cifs_mount",
+        "run_cifs_umount",
+        "remove_cifs_config"
+      ],
+      "ini": [],
+      "database": null,
+      "notes": "Preserve dual scripts, config migration, version check, config editing, mount/unmount and remove-config semantics. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time."
+    },
+    "auto_time": {
+      "original_handler": "auto_time",
+      "kind": "script",
+      "execution": "declarative",
+      "source_refs": {
+        "install_online": "core.scripts_actions:install_auto_time",
+        "install_sd": "core.scripts_actions:install_auto_time_local",
+        "uninstall_online": "core.scripts_actions:uninstall_auto_time",
+        "uninstall_sd": "core.scripts_actions:uninstall_auto_time_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall"
+      ],
+      "ini": [],
+      "database": null,
+      "notes": "Reuse current scoped operation and status semantics until equivalence is tested."
+    },
+    "cd_game_organizer": {
+      "original_handler": "cd_game_organizer",
+      "kind": "script",
+      "execution": "declarative",
+      "source_refs": {
+        "install_online": "core.scripts_actions:install_cd_game_organizer",
+        "install_sd": "core.scripts_actions:install_cd_game_organizer_local",
+        "uninstall_online": "core.scripts_actions:uninstall_cd_game_organizer",
+        "uninstall_sd": "core.scripts_actions:uninstall_cd_game_organizer_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall"
+      ],
+      "ini": [],
+      "database": null,
+      "notes": "Reuse current scoped operation and status semantics until equivalence is tested."
+    },
+    "dav_browser": {
+      "original_handler": "dav_browser",
+      "kind": "script",
+      "execution": "builtin",
+      "source_refs": {
+        "install_online": "core.scripts_actions:install_dav_browser",
+        "install_sd": "core.scripts_actions:install_dav_browser_local",
+        "uninstall_online": "core.scripts_actions:uninstall_dav_browser",
+        "uninstall_sd": "core.scripts_actions:uninstall_dav_browser_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall",
+        "configure_dav_browser",
+        "remove_dav_browser_config"
+      ],
+      "ini": [],
+      "database": null,
+      "notes": "Preserve rclone/bootstrap, connection config and configuration removal. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time."
+    },
+    "ftp_save_sync": {
+      "original_handler": "ftp_save_sync",
+      "kind": "script",
+      "execution": "builtin",
+      "source_refs": {
+        "install_online": "core.scripts_actions:install_ftp_save_sync",
+        "install_sd": "core.scripts_actions:install_ftp_save_sync_local",
+        "uninstall_online": "core.scripts_actions:uninstall_ftp_save_sync",
+        "uninstall_sd": "core.scripts_actions:uninstall_ftp_save_sync_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall",
+        "configure_ftp_save_sync",
+        "enable_ftp_save_sync_service",
+        "disable_ftp_save_sync_service",
+        "remove_ftp_save_sync_config"
+      ],
+      "ini": [],
+      "database": null,
+      "notes": "Preserve rclone/bootstrap, daemon service, configuration and boot toggles. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time."
+    },
+    "static_wallpaper": {
+      "original_handler": "static_wallpaper",
+      "kind": "script",
+      "execution": "builtin",
+      "source_refs": {
+        "install_online": "core.scripts_actions:install_static_wallpaper",
+        "install_sd": "core.scripts_actions:install_static_wallpaper_local",
+        "uninstall_online": "core.scripts_actions:uninstall_static_wallpaper",
+        "uninstall_sd": "core.scripts_actions:uninstall_static_wallpaper_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall"
+      ],
+      "ini": [],
+      "database": null,
+      "notes": "Preserve config directory creation, wallpaper target cleanup and existing version check. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time."
+    },
+    "syncthing": {
+      "original_handler": "syncthing",
+      "kind": "script",
+      "execution": "builtin",
+      "source_refs": {
+        "install_online": "core.scripts_actions:install_syncthing",
+        "install_sd": "core.scripts_actions:install_syncthing_local",
+        "uninstall_online": "core.scripts_actions:uninstall_syncthing",
+        "uninstall_sd": "core.scripts_actions:uninstall_syncthing_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall",
+        "toggle_syncthing_start_on_boot",
+        "open_syncthing_web_config"
+      ],
+      "ini": [],
+      "database": null,
+      "notes": "Preserve pinned ARM binary, service helpers, boot toggle and web config. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time."
+    },
+    "ra_viewer": {
+      "original_handler": "ra_viewer",
+      "kind": "script",
+      "execution": "builtin",
+      "source_refs": {
+        "install_online": "core.scripts_actions:install_ra_viewer",
+        "install_sd": "core.scripts_actions:install_ra_viewer_local",
+        "uninstall_online": "core.scripts_actions:uninstall_ra_viewer",
+        "uninstall_sd": "core.scripts_actions:uninstall_ra_viewer_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall",
+        "edit_ra_viewer_config"
+      ],
+      "ini": [],
+      "database": null,
+      "notes": "Preserve extracted Python helper, dependencies, default config, edit dialog and uninstall. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time."
+    },
+    "misterfin": {
+      "original_handler": "misterfin",
+      "kind": "downloader",
+      "execution": "declarative",
+      "source_refs": {
+        "install_online": "core.scripts_misterfin:install_or_update_misterfin",
+        "install_sd": "core.scripts_misterfin:install_or_update_misterfin_local",
+        "uninstall_online": "core.scripts_misterfin:uninstall_misterfin",
+        "uninstall_sd": "core.scripts_misterfin:uninstall_misterfin_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall"
+      ],
+      "ini": [],
+      "database": {
+        "id": "MultiDatabases/misterfin",
+        "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/misterfin/db.json.zip",
+        "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/misterfin/db.json",
+        "registration": "existing_or_main",
+        "filter": null,
+        "scope": "named_only",
+        "batch": true
+      },
+      "notes": "Existing registration uses db.json.zip; old presence scan uses db.json. Preserve separate URLs until tested."
+    },
+    "mister_monitor": {
+      "original_handler": "mister_monitor",
+      "kind": "downloader",
+      "execution": "declarative",
+      "source_refs": {
+        "install_online": "core.scripts_mister_monitor:install_or_update_mister_monitor",
+        "install_sd": "core.scripts_mister_monitor:install_or_update_mister_monitor_local",
+        "uninstall_online": "core.scripts_mister_monitor:uninstall_mister_monitor",
+        "uninstall_sd": "core.scripts_mister_monitor:uninstall_mister_monitor_local"
+      },
+      "actions": [
+        "install_update",
+        "uninstall"
+      ],
+      "ini": [],
+      "database": {
+        "id": "chipster6502/MiSTer_monitor_DB",
+        "url": "https://raw.githubusercontent.com/chipster6502/MiSTer_monitor_DB/db/db.json.zip",
+        "presence_url": "https://raw.githubusercontent.com/chipster6502/MiSTer_monitor_DB/db/db.json.zip",
+        "registration": "existing_or_main",
+        "filter": null,
+        "scope": "named_only",
+        "batch": false
+      },
+      "notes": "Reuse current scoped operation and status semantics until equivalence is tested."
+    },
+    "user_profiles": {
+      "original_handler": "user_profiles",
+      "kind": "downloader",
+      "execution": "declarative",
+      "source_refs": {
+        "install_online": "core.scripts_user_profiles:install_or_update_user_profiles",
+        "install_sd": "core.scripts_user_profiles:install_or_update_user_profiles_local",
+        "uninstall_online": "core.scripts_user_profiles:uninstall_user_profiles",
+        "uninstall_sd": "core.scripts_user_profiles:uninstall_user_profiles_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall"
+      ],
+      "ini": [],
+      "database": {
+        "id": "BertSVG/MiSTer_FPGA_User_Profiles",
+        "url": "https://raw.githubusercontent.com/BertSVG/MiSTer_FPGA_User_Profiles/db/db.json.zip",
+        "presence_url": "https://raw.githubusercontent.com/BertSVG/MiSTer_FPGA_User_Profiles/db/db.json.zip",
+        "registration": "existing_or_main",
+        "filter": null,
+        "scope": "named_only",
+        "batch": true
+      },
+      "notes": "Reuse current scoped operation and status semantics until equivalence is tested."
+    },
+    "collection_launcher": {
+      "original_handler": "collection_launcher",
+      "kind": "downloader",
+      "execution": "declarative",
+      "source_refs": {
+        "install_online": "core.scripts_collection_launcher:install_or_update_collection_launcher",
+        "install_sd": "core.scripts_collection_launcher:install_or_update_collection_launcher_local",
+        "uninstall_online": "core.scripts_collection_launcher:uninstall_collection_launcher",
+        "uninstall_sd": "core.scripts_collection_launcher:uninstall_collection_launcher_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall",
+        "open_collection_launcher_manager"
+      ],
+      "ini": [],
+      "database": {
+        "id": "MultiDatabases/collection-launcher",
+        "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/collection-launcher/db.json",
+        "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/collection-launcher/db.json",
+        "registration": "existing_or_main",
+        "filter": null,
+        "scope": "named_only",
+        "batch": true
+      },
+      "notes": "Reuse current scoped operation and status semantics until equivalence is tested."
+    },
+    "mister_hifi": {
+      "original_handler": "mister_hifi",
+      "kind": "downloader",
+      "execution": "declarative",
+      "source_refs": {
+        "install_online": "core.scripts_mister_hifi:install_or_update_mister_hifi",
+        "install_sd": "core.scripts_mister_hifi:install_or_update_mister_hifi_local",
+        "uninstall_online": "core.scripts_mister_hifi:uninstall_mister_hifi",
+        "uninstall_sd": "core.scripts_mister_hifi:uninstall_mister_hifi_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall",
+        "open_mister_hifi_smb_manager",
+        "open_mister_hifi_radio_manager"
+      ],
+      "ini": [],
+      "database": {
+        "id": "MultiDatabases/mister-hifi",
+        "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/mister-hifi/db.json",
+        "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/mister-hifi/db.json",
+        "registration": "existing_or_main",
+        "filter": null,
+        "scope": "named_only",
+        "batch": true
+      },
+      "notes": "Reuse current scoped operation and status semantics until equivalence is tested."
+    },
+    "disc_tools": {
+      "original_handler": "disc_tools",
+      "kind": "downloader",
+      "execution": "declarative",
+      "source_refs": {
+        "install_online": "core.scripts_disc_tools:install_or_update_disc_tools",
+        "install_sd": "core.scripts_disc_tools:install_or_update_disc_tools_local",
+        "uninstall_online": "core.scripts_disc_tools:uninstall_disc_tools",
+        "uninstall_sd": "core.scripts_disc_tools:uninstall_disc_tools_local"
+      },
+      "actions": [
+        "install_update",
+        "check_updates",
+        "uninstall"
+      ],
+      "ini": [],
+      "database": {
+        "id": "MultiDatabases/disc-tools",
+        "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/disc-tools/db.json",
+        "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/disc-tools/db.json",
+        "registration": "existing_or_main",
+        "filter": null,
+        "scope": "named_only",
+        "batch": true
+      },
+      "notes": "Reuse current scoped operation and status semantics until equivalence is tested."
+    },
+    "ranny_snice_wallpapers": {
+      "original_handler": "wallpaper_pack",
+      "kind": "wallpaper_pack",
+      "execution": "declarative",
+      "source_refs": {
+        "status": "core.install_center:check_wallpaper_status",
+        "install": "core.install_center:install_wallpaper_pack",
+        "uninstall": "core.install_center:uninstall_wallpaper_pack"
+      },
+      "actions": [
+        "uninstall",
+        "open_wallpaper_folder",
+        "install_wallpaper_169",
+        "install_wallpaper_43"
+      ],
+      "ini": [],
+      "database": null,
+      "notes": "Reuse current scoped operation and status semantics until equivalence is tested."
+    },
+    "pcn_challenge_wallpapers": {
+      "original_handler": "wallpaper_pack",
+      "kind": "wallpaper_pack",
+      "execution": "declarative",
+      "source_refs": {
+        "status": "core.install_center:check_wallpaper_status",
+        "install": "core.install_center:install_wallpaper_pack",
+        "uninstall": "core.install_center:uninstall_wallpaper_pack"
+      },
+      "actions": [
+        "install_update",
+        "uninstall",
+        "open_wallpaper_folder"
+      ],
+      "ini": [],
+      "database": null,
+      "notes": "Reuse current scoped operation and status semantics until equivalence is tested."
+    },
+    "pcn_premium_wallpapers": {
+      "original_handler": "wallpaper_pack",
+      "kind": "wallpaper_pack",
+      "execution": "declarative",
+      "source_refs": {
+        "status": "core.install_center:check_wallpaper_status",
+        "install": "core.install_center:install_wallpaper_pack",
+        "uninstall": "core.install_center:uninstall_wallpaper_pack"
+      },
+      "actions": [
+        "install_update",
+        "uninstall",
+        "open_wallpaper_folder"
+      ],
+      "ini": [],
+      "database": null,
+      "notes": "Reuse current scoped operation and status semantics until equivalence is tested."
+    },
+    "anime0t4ku_wallpapers": {
+      "original_handler": "wallpaper_pack",
+      "kind": "wallpaper_pack",
+      "execution": "declarative",
+      "source_refs": {
+        "status": "core.install_center:check_wallpaper_status",
+        "install": "core.install_center:install_wallpaper_pack",
+        "uninstall": "core.install_center:uninstall_wallpaper_pack"
+      },
+      "actions": [
+        "install_update",
+        "uninstall",
+        "open_wallpaper_folder"
+      ],
+      "ini": [],
+      "database": null,
+      "notes": "Reuse current scoped operation and status semantics until equivalence is tested."
+    }
+  }
+}

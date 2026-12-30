@@ -1,0 +1,79 @@
+{
+  "schema_version": 2,
+  "id": "megavgmdrive",
+  "category": "cores",
+  "type": "core",
+  "handler": "megavgmdrive",
+  "name": "MegaVGMDrive",
+  "author": "dai-VGM",
+  "date_added": "2026-06-24T00:00:00Z",
+  "description": "Installs MegaVGMDrive, a MegaDrive/Genesis VGM playback core for MiSTer. This only installs the core, launcher, and game folder structure.",
+  "visibility": "public",
+  "sort_order": 21,
+  "project_url": "https://github.com/dai-VGM/MegaVGMDrive",
+  "thumbnail": "assets/thumbnails/cores/megavgmdrive.png",
+  "resolved_thumbnail": "assets/thumbnails/cores/megavgmdrive.png",
+  "gallery": [],
+  "backend": {
+    "kind": "downloader",
+    "execution": "builtin",
+    "legacy_handler": "megavgmdrive",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall",
+      "open_megavgmdrive_game_folder"
+    ],
+    "ini": [],
+    "compatibility": {
+      "adapter_id": "megavgmdrive",
+      "source_refs": {
+        "status_online": "core.extras_megavgmdrive:get_megavgmdrive_status",
+        "status_sd": "core.extras_megavgmdrive:get_megavgmdrive_status_local",
+        "install_online": "core.extras_megavgmdrive:install_or_update_megavgmdrive",
+        "install_sd": "core.extras_megavgmdrive:install_or_update_megavgmdrive_local",
+        "uninstall_online": "core.extras_megavgmdrive:uninstall_megavgmdrive",
+        "uninstall_sd": "core.extras_megavgmdrive:uninstall_megavgmdrive_local"
+      },
+      "notes": "Preserve legacy migration, game folder, cleanup of old release markers and soft reboot result. Existing implementation is authoritative; generic fields describe the migration target and are not executed a second time.",
+      "execution_scope": "all_operations"
+    },
+    "database": {
+      "id": "MultiDatabases/megavgmdrive",
+      "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/megavgmdrive/db.json",
+      "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/megavgmdrive/db.json",
+      "registration": "existing_or_main",
+      "filter": null,
+      "scope": "named_only",
+      "batch": true
+    },
+    "detection": {
+      "method": "database_markers",
+      "marker_selection": "legacy_top3_any",
+      "require_registration": true,
+      "manual_install": "migrate_update"
+    },
+    "update": {
+      "method": "named_database",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "named_database",
+      "legacy_filter": "!all",
+      "missing_drive_retry": true
+    },
+    "requires": [
+      "install-center.v2",
+      "downloader.v1",
+      "builtin.megavgmdrive"
+    ],
+    "result": {
+      "install": "soft_reboot",
+      "uninstall": "soft_reboot"
+    }
+  }
+}
