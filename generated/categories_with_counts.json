@@ -20,7 +20,7 @@
       "name": "Extras",
       "description": "MiSTer ARM ports, frontends, and additional tools that expand what your MiSTer setup can do.",
       "sort_order": 30,
-      "item_count": 11
+      "item_count": 12
     },
     {
       "id": "roms",

@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "id": "mistervision",
+  "category": "extras",
+  "type": "extra",
+  "handler": "declarative",
+  "name": "MiSTerVision",
+  "author": "trentnix",
+  "date_added": "2026-12-30T00:00:00Z",
+  "description": "A Jellyfin and Plex client for MiSTer FPGA, designed for CRT televisions with support for HDMI displays. Browse and play movies, TV shows, music, photos and other media directly from your own media server.",
+  "visibility": "public",
+  "sort_order": 200,
+  "backend": {
+    "kind": "downloader",
+    "execution": "declarative",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "requires": [
+      "install-center.v2",
+      "downloader.v1"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall"
+    ],
+    "ini": [],
+    "database": {
+      "id": "MultiDatabases/mister-vision",
+      "url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/mister-vision/db.json",
+      "presence_url": "https://raw.githubusercontent.com/theypsilon/MultiDatabases_MiSTer/db/mister-vision/db.json",
+      "registration": "existing_or_main",
+      "filter": null,
+      "scope": "named_only",
+      "batch": true
+    },
+    "detection": {
+      "method": "database_markers",
+      "marker_selection": "explicit",
+      "require_registration": true,
+      "manual_install": "migrate_update",
+      "unknown_markers": "unknown",
+      "paths": [
+        "/media/fat/Scripts/MiSTerVision.sh",
+        "/media/fat/mistervision/mistervision"
+      ],
+      "match": "all"
+    },
+    "update": {
+      "method": "named_database",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "named_database",
+      "legacy_filter": "!all",
+      "missing_drive_retry": true
+    }
+  },
+  "project_url": "https://github.com/trentnix/mistervision",
+  "thumbnail": "assets/thumbnails/extras/mistervision.png",
+  "resolved_thumbnail": "assets/thumbnails/extras/mistervision.png",
+  "gallery": []
+}
