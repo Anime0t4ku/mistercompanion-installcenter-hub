@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "id": "pinedra_collection",
+  "category": "extras",
+  "type": "extra",
+  "handler": "declarative",
+  "name": "Pinedra Collection",
+  "author": "Pinedra Collection",
+  "date_added": "2026-12-31T00:00:00Z",
+  "description": "A launcher for hardware-accelerated games, apps and demos using Pinedra GPU. Run pinedra_setup once from Scripts.",
+  "visibility": "public",
+  "sort_order": 210,
+  "backend": {
+    "kind": "downloader",
+    "execution": "declarative",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "requires": [
+      "install-center.v2",
+      "downloader.v1"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall"
+    ],
+    "ini": [],
+    "database": {
+      "id": "pinedra_gpu",
+      "url": "https://raw.githubusercontent.com/pinedra-collection/db/main/pinedra_gpu.json.zip",
+      "presence_url": "https://raw.githubusercontent.com/pinedra-collection/db/main/pinedra_gpu.json.zip",
+      "registration": "existing_or_main",
+      "filter": null,
+      "scope": "named_only",
+      "batch": true
+    },
+    "detection": {
+      "method": "database_markers",
+      "marker_selection": "explicit",
+      "require_registration": true,
+      "manual_install": "migrate_update",
+      "unknown_markers": "unknown",
+      "paths": [
+        "/media/fat/Scripts/pinedra_setup.sh",
+        "/media/fat/pinedra/config/pinedra-config"
+      ],
+      "match": "all"
+    },
+    "update": {
+      "method": "named_database",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "named_database",
+      "legacy_filter": "!all",
+      "missing_drive_retry": true
+    }
+  },
+  "project_url": "https://github.com/pinedra-collection/collection",
+  "thumbnail": "assets/thumbnails/extras/pinedra_collection.png",
+  "resolved_thumbnail": "assets/thumbnails/extras/pinedra_collection.png",
+  "gallery": []
+}

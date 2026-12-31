@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "catalog_version": "2026.12.30",
+  "catalog_version": "2026.12.31",
   "name": "MiSTer Companion Install Center Hub",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "minimum_app_version": "9.0.0",
   "categories_file": "categories.json",
   "items": [
@@ -20,6 +20,7 @@
     "entries/extras/mister_quake.json",
     "entries/extras/mistervision.json",
     "entries/extras/misterzine_frontend.json",
+    "entries/extras/pinedra_collection.json",
     "entries/extras/solarus.json",
     "entries/extras/sonic_mania_mister.json",
     "entries/extras/zaparoo_frontend.json",
@@ -34,7 +35,9 @@
     "entries/scripts/migrate_sd.json",
     "entries/scripts/mister_hifi.json",
     "entries/scripts/mister_monitor.json",
+    "entries/scripts/mister_sam.json",
     "entries/scripts/misterfin.json",
+    "entries/scripts/mrext.json",
     "entries/scripts/ra_viewer.json",
     "entries/scripts/static_wallpaper.json",
     "entries/scripts/syncthing.json",

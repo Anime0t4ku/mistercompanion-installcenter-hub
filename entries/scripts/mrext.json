@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "id": "mrext",
+  "category": "scripts",
+  "type": "script",
+  "handler": "declarative",
+  "name": "MiSTer Extensions (MREXT)",
+  "author": "wizzo",
+  "date_added": "2026-12-31T00:00:00Z",
+  "description": "A collection of MiSTer utilities, including remote control, background music, favorites, game menus and search.",
+  "visibility": "public",
+  "sort_order": 170,
+  "backend": {
+    "kind": "downloader",
+    "execution": "declarative",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "requires": [
+      "install-center.v2",
+      "downloader.v1"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall"
+    ],
+    "ini": [],
+    "database": {
+      "id": "mrext/all",
+      "url": "https://raw.githubusercontent.com/wizzomafizzo/mrext/main/releases/all.json",
+      "presence_url": "https://raw.githubusercontent.com/wizzomafizzo/mrext/main/releases/all.json",
+      "registration": "existing_or_main",
+      "filter": null,
+      "scope": "named_only",
+      "batch": true
+    },
+    "detection": {
+      "method": "database_markers",
+      "marker_selection": "explicit",
+      "require_registration": true,
+      "manual_install": "migrate_update",
+      "unknown_markers": "unknown",
+      "paths": [
+        "/media/fat/Scripts/bgm.sh",
+        "/media/fat/Scripts/favorites.sh",
+        "/media/fat/Scripts/gamesmenu.sh",
+        "/media/fat/Scripts/lastplayed.sh",
+        "/media/fat/Scripts/launchsync.sh",
+        "/media/fat/Scripts/playlog.sh",
+        "/media/fat/Scripts/random.sh",
+        "/media/fat/Scripts/remote.sh",
+        "/media/fat/Scripts/search.sh"
+      ],
+      "match": "all"
+    },
+    "update": {
+      "method": "named_database",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "named_database",
+      "legacy_filter": "!all",
+      "missing_drive_retry": true
+    }
+  },
+  "project_url": "https://github.com/wizzomafizzo/mrext",
+  "thumbnail": "assets/thumbnails/scripts/mrext.png",
+  "resolved_thumbnail": "assets/thumbnails/scripts/mrext.png",
+  "gallery": []
+}

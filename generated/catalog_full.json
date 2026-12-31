@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "catalog_version": "2026.12.30",
+  "catalog_version": "2026.12.31",
   "name": "MiSTer Companion Install Center Hub",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "minimum_app_version": "9.0.0",
   "categories": [
     {
@@ -1578,6 +1578,71 @@
     },
     {
       "schema_version": 2,
+      "id": "pinedra_collection",
+      "category": "extras",
+      "type": "extra",
+      "handler": "declarative",
+      "name": "Pinedra Collection",
+      "author": "Pinedra Collection",
+      "date_added": "2026-12-31T00:00:00Z",
+      "description": "A launcher for hardware-accelerated games, apps and demos using Pinedra GPU. Run pinedra_setup once from Scripts.",
+      "visibility": "public",
+      "sort_order": 210,
+      "backend": {
+        "kind": "downloader",
+        "execution": "declarative",
+        "modes": [
+          "online",
+          "sd_card"
+        ],
+        "requires": [
+          "install-center.v2",
+          "downloader.v1"
+        ],
+        "actions": [
+          "install_update",
+          "check_updates",
+          "uninstall"
+        ],
+        "ini": [],
+        "database": {
+          "id": "pinedra_gpu",
+          "url": "https://raw.githubusercontent.com/pinedra-collection/db/main/pinedra_gpu.json.zip",
+          "presence_url": "https://raw.githubusercontent.com/pinedra-collection/db/main/pinedra_gpu.json.zip",
+          "registration": "existing_or_main",
+          "filter": null,
+          "scope": "named_only",
+          "batch": true
+        },
+        "detection": {
+          "method": "database_markers",
+          "marker_selection": "explicit",
+          "require_registration": true,
+          "manual_install": "migrate_update",
+          "unknown_markers": "unknown",
+          "paths": [
+            "/media/fat/Scripts/pinedra_setup.sh",
+            "/media/fat/pinedra/config/pinedra-config"
+          ],
+          "match": "all"
+        },
+        "update": {
+          "method": "named_database",
+          "enabled": true
+        },
+        "uninstall": {
+          "method": "named_database",
+          "legacy_filter": "!all",
+          "missing_drive_retry": true
+        }
+      },
+      "project_url": "https://github.com/pinedra-collection/collection",
+      "thumbnail": "assets/thumbnails/extras/pinedra_collection.png",
+      "resolved_thumbnail": "assets/thumbnails/extras/pinedra_collection.png",
+      "gallery": []
+    },
+    {
+      "schema_version": 2,
       "id": "8bit_table_tennis",
       "category": "roms",
       "type": "rom",
@@ -2918,6 +2983,143 @@
           "downloader.v1"
         ]
       }
+    },
+    {
+      "schema_version": 2,
+      "id": "mrext",
+      "category": "scripts",
+      "type": "script",
+      "handler": "declarative",
+      "name": "MiSTer Extensions (MREXT)",
+      "author": "wizzo",
+      "date_added": "2026-12-31T00:00:00Z",
+      "description": "A collection of MiSTer utilities, including remote control, background music, favorites, game menus and search.",
+      "visibility": "public",
+      "sort_order": 170,
+      "backend": {
+        "kind": "downloader",
+        "execution": "declarative",
+        "modes": [
+          "online",
+          "sd_card"
+        ],
+        "requires": [
+          "install-center.v2",
+          "downloader.v1"
+        ],
+        "actions": [
+          "install_update",
+          "check_updates",
+          "uninstall"
+        ],
+        "ini": [],
+        "database": {
+          "id": "mrext/all",
+          "url": "https://raw.githubusercontent.com/wizzomafizzo/mrext/main/releases/all.json",
+          "presence_url": "https://raw.githubusercontent.com/wizzomafizzo/mrext/main/releases/all.json",
+          "registration": "existing_or_main",
+          "filter": null,
+          "scope": "named_only",
+          "batch": true
+        },
+        "detection": {
+          "method": "database_markers",
+          "marker_selection": "explicit",
+          "require_registration": true,
+          "manual_install": "migrate_update",
+          "unknown_markers": "unknown",
+          "paths": [
+            "/media/fat/Scripts/bgm.sh",
+            "/media/fat/Scripts/favorites.sh",
+            "/media/fat/Scripts/gamesmenu.sh",
+            "/media/fat/Scripts/lastplayed.sh",
+            "/media/fat/Scripts/launchsync.sh",
+            "/media/fat/Scripts/playlog.sh",
+            "/media/fat/Scripts/random.sh",
+            "/media/fat/Scripts/remote.sh",
+            "/media/fat/Scripts/search.sh"
+          ],
+          "match": "all"
+        },
+        "update": {
+          "method": "named_database",
+          "enabled": true
+        },
+        "uninstall": {
+          "method": "named_database",
+          "legacy_filter": "!all",
+          "missing_drive_retry": true
+        }
+      },
+      "project_url": "https://github.com/wizzomafizzo/mrext",
+      "thumbnail": "assets/thumbnails/scripts/mrext.png",
+      "resolved_thumbnail": "assets/thumbnails/scripts/mrext.png",
+      "gallery": []
+    },
+    {
+      "schema_version": 2,
+      "id": "mister_sam",
+      "category": "scripts",
+      "type": "script",
+      "handler": "declarative",
+      "name": "MiSTer SAM",
+      "author": "mrchrisster",
+      "date_added": "2026-12-31T00:00:00Z",
+      "description": "Super Attract Mode automatically launches random games when MiSTer is idle. Run MiSTer_SAM_on once to complete setup.",
+      "visibility": "public",
+      "sort_order": 180,
+      "backend": {
+        "kind": "downloader",
+        "execution": "declarative",
+        "modes": [
+          "online",
+          "sd_card"
+        ],
+        "requires": [
+          "install-center.v2",
+          "downloader.v1"
+        ],
+        "actions": [
+          "install_update",
+          "check_updates",
+          "uninstall"
+        ],
+        "ini": [],
+        "database": {
+          "id": "MiSTer_SAM_files",
+          "url": "https://raw.githubusercontent.com/mrchrisster/MiSTer_SAM/db/db.json.zip",
+          "presence_url": "https://raw.githubusercontent.com/mrchrisster/MiSTer_SAM/db/db.json.zip",
+          "registration": "existing_or_main",
+          "filter": null,
+          "scope": "named_only",
+          "batch": true
+        },
+        "detection": {
+          "method": "database_markers",
+          "marker_selection": "explicit",
+          "require_registration": true,
+          "manual_install": "migrate_update",
+          "unknown_markers": "unknown",
+          "paths": [
+            "/media/fat/Scripts/MiSTer_SAM_on.sh",
+            "/media/fat/Scripts/.MiSTer_SAM/MiSTer_SAM_menu.sh"
+          ],
+          "match": "all"
+        },
+        "update": {
+          "method": "named_database",
+          "enabled": true
+        },
+        "uninstall": {
+          "method": "named_database",
+          "legacy_filter": "!all",
+          "missing_drive_retry": true
+        }
+      },
+      "project_url": "https://github.com/mrchrisster/MiSTer_SAM",
+      "thumbnail": "assets/thumbnails/scripts/mister_sam.png",
+      "resolved_thumbnail": "assets/thumbnails/scripts/mister_sam.png",
+      "gallery": []
     },
     {
       "schema_version": 2,

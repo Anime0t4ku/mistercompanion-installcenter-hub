@@ -6,7 +6,7 @@
       "name": "Scripts",
       "description": "Add extra functionality to your standard MiSTer FPGA setup through useful scripts and utilities.",
       "sort_order": 10,
-      "item_count": 17
+      "item_count": 19
     },
     {
       "id": "cores",
@@ -20,7 +20,7 @@
       "name": "Extras",
       "description": "MiSTer ARM ports, frontends, and additional tools that expand what your MiSTer setup can do.",
       "sort_order": 30,
-      "item_count": 12
+      "item_count": 13
     },
     {
       "id": "roms",

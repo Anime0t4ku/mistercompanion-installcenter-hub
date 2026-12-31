@@ -1,22 +1,22 @@
 {
   "schema_version": 2,
-  "catalog_version": "2026.12.30",
-  "entries": 39,
+  "catalog_version": "2026.12.31",
+  "entries": 42,
   "category_counts": {
     "cores": 5,
-    "extras": 12,
+    "extras": 13,
     "roms": 1,
-    "scripts": 17,
+    "scripts": 19,
     "wallpaper_packs": 4
   },
   "files": {
     "catalog_full.json": {
-      "sha256": "2804a295361fc3e0d1fe25040175c78c92cc6205dabf86641027b0540b930221",
-      "size": 117949
+      "sha256": "33b6070ead40256958d57354afa59fac0719f7a0b7a118e433f85ad194e4eeac",
+      "size": 124570
     },
     "catalog_min.json": {
-      "sha256": "75a7d0f6cab519605db963688b359b5eb5333c3dd2b9fb9a1c4ea578158bea03",
-      "size": 84653
+      "sha256": "9fd97f758abb93b9f79b0c38e15244fd73a3b1ae2617aa2a312af51bb2595f80",
+      "size": 89233
     }
   }
 }

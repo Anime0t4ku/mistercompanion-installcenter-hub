@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "id": "mister_sam",
+  "category": "scripts",
+  "type": "script",
+  "handler": "declarative",
+  "name": "MiSTer SAM",
+  "author": "mrchrisster",
+  "date_added": "2026-12-31T00:00:00Z",
+  "description": "Super Attract Mode automatically launches random games when MiSTer is idle. Run MiSTer_SAM_on once to complete setup.",
+  "visibility": "public",
+  "sort_order": 180,
+  "backend": {
+    "kind": "downloader",
+    "execution": "declarative",
+    "modes": [
+      "online",
+      "sd_card"
+    ],
+    "requires": [
+      "install-center.v2",
+      "downloader.v1"
+    ],
+    "actions": [
+      "install_update",
+      "check_updates",
+      "uninstall"
+    ],
+    "ini": [],
+    "database": {
+      "id": "MiSTer_SAM_files",
+      "url": "https://raw.githubusercontent.com/mrchrisster/MiSTer_SAM/db/db.json.zip",
+      "presence_url": "https://raw.githubusercontent.com/mrchrisster/MiSTer_SAM/db/db.json.zip",
+      "registration": "existing_or_main",
+      "filter": null,
+      "scope": "named_only",
+      "batch": true
+    },
+    "detection": {
+      "method": "database_markers",
+      "marker_selection": "explicit",
+      "require_registration": true,
+      "manual_install": "migrate_update",
+      "unknown_markers": "unknown",
+      "paths": [
+        "/media/fat/Scripts/MiSTer_SAM_on.sh",
+        "/media/fat/Scripts/.MiSTer_SAM/MiSTer_SAM_menu.sh"
+      ],
+      "match": "all"
+    },
+    "update": {
+      "method": "named_database",
+      "enabled": true
+    },
+    "uninstall": {
+      "method": "named_database",
+      "legacy_filter": "!all",
+      "missing_drive_retry": true
+    }
+  },
+  "project_url": "https://github.com/mrchrisster/MiSTer_SAM",
+  "thumbnail": "assets/thumbnails/scripts/mister_sam.png",
+  "resolved_thumbnail": "assets/thumbnails/scripts/mister_sam.png",
+  "gallery": []
+}
